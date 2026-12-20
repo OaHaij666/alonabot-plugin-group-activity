@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112">
+ <defs>
+  <linearGradient id="s" x2="1" y2=".2"><stop stop-color="#087cbb"/><stop offset=".32" stop-color="#0eb9ca"/><stop offset=".64" stop-color="#14cebf"/><stop offset="1" stop-color="#298dcf"/></linearGradient>
+  <path id="wave" d="M-20 9Q116 87 271 43T598 43T1010 6"/>
+  <path id="spark" d="M0-17Q1-1 14 0 1 2 0 17-1 2-14 0-2-1 0-17Z"/>
+  <path id="n" d="M22 0v36c-24-6-32 22-12 21q16-1 17-14V14q16 8 10 23C54 13 30 17 28 0Z"/>
+ </defs>
+ <path fill="#75e9ed" d="M0 13Q115 78 312 28T679 36Q784 65 960 9V112H0Z"/>
+ <path fill="url(#s)" d="M0 25Q172 125 324 49T713 48Q814 78 960 26V112H0Z"/>
+ <path d="M0 86Q125 22 360 52T714 57Q856 8 960 10V112H0Z" fill="#0b538b" opacity=".4"/>
+ <g stroke="#fff" fill="none" opacity=".83" stroke-width="1.8"><use href="#wave"/><use href="#wave" y="8"/><use href="#wave" y="16"/><use href="#wave" y="24"/><use href="#wave" y="32"/></g>
+ <g fill="white"><use href="#spark" x="78" y="76"/><use href="#spark" x="718" y="45"/><use href="#spark" x="386" y="60"/><use href="#n" transform="translate(114 21) rotate(15) scale(.86)"/><use href="#n" transform="translate(637 18) rotate(-15) scale(.75)"/><use href="#n" transform="translate(888 5) rotate(18) scale(.78)"/></g>
+ <g fill="#ff699a" stroke="white" stroke-width="4" paint-order="stroke"><use href="#n" transform="translate(288 4) rotate(-15) scale(.94)"/><use href="#n" transform="translate(792 27) rotate(6) scale(.89)"/></g>
+ <path fill="#12385d" d="M0 55Q121 96 293 73T675 70 960 55V112H0Z"/>
+</svg>

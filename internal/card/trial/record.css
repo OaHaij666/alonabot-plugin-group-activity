@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body,h1,ol{margin:0;padding:0}
+main{position:relative;width:960px;background:#161222 url(ink.webp);color:#261d29;font:700 36px/1.3 'Noto Serif CJK SC',serif;overflow:hidden}
+header{height:425px;position:relative;background:linear-gradient(#0e0a14aa,#110a18 81%,transparent)}
+header img{position:absolute;width:648px;left:-14px;top:0;mask-image:linear-gradient(90deg,#000 60%,transparent 98%),linear-gradient(#000 70%,transparent 98%);mask-composite:intersect}
+header:after{content:'';position:absolute;inset:0;background:url(tribunal.svg) center/cover}
+.title{position:absolute;right:18px;width:468px;text-align:center;color:#fff9ed;top:137px;z-index:1}
+h1{font-size:78px;letter-spacing:2px;font-weight:900;line-height:1.4;text-shadow:3px 3px #820029,0 0 9px #0b0711,0 0 30px #090313}
+html[lang="en"] h1{font-size:45px;line-height:1.13;max-width:414px;margin:auto}
+time{position:absolute;width:100%;top:156px;left:0;font:600 27px/1 'Noto Serif CJK SC',serif;letter-spacing:3px;font-variant-numeric:lining-nums;color:#f1d2d3}
+ol{margin:0 39px;background:radial-gradient(ellipse farthest-corner,#fff9f29a 45%,#ae868973),url(page.webp);padding:19px 44px 20px 34px;box-shadow:inset 0 0 38px #603b4470,inset 0 0 0 3px #bb9d98,inset 0 0 0 7px #332535,inset 0 0 0 9px #b09592,0 0 0 3px #070612;position:relative}
+ol:before,ol:after{position:absolute;top:-6px;bottom:-6px;width:19px;content:'';background:linear-gradient(45deg,transparent 43%,#ac8794 45% 48%,transparent 50%) center/18px 36px,linear-gradient(-45deg,transparent 43%,#ac8794 45% 48%,transparent 50%) center/18px 36px;border-inline:1px solid #ad9699}
+ol:before{left:-29px}ol:after{right:-29px}
+li{position:relative;display:flex;align-items:center;gap:22px;height:106px}
+li+li:before{position:absolute;content:'';height:1px;top:0;inset-inline:0;background:linear-gradient(90deg,transparent,#a58a85 13%,#a58a85 87%,transparent)}
+li+li:after{position:absolute;content:'';left:50%;top:-4px;width:7px;height:7px;transform:rotate(45deg);background:#795363;outline:1px solid #a18387;outline-offset:3px;box-shadow:0 0 0 4px #f5e6df}
+li[data-rank="1"]{--gem:#a00a33;--number:#9d0028}
+li[data-rank="2"]{--gem:#403553}
+li[data-rank="3"]{--gem:#735354}
+.mark{display:grid;place-items:center;flex:none;width:83px;font:600 35px/1 Georgia,'Noto Serif CJK SC',serif;color:#674b55;font-variant-numeric:lining-nums}
+.mark svg,.mark b{grid-area:1/1}.mark svg{color:var(--gem);width:82px;height:82px}.mark b{font:600 30px/1 'Noto Serif CJK SC';color:#fff7de}
+.avatar{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#231a29;color:#cc1a48;outline:2px solid var(--gem,#493444);outline-offset:3px;border:2px solid var(--gem,#493444)}
+.avatar img{width:100%;height:100%}.avatar svg{width:74%;height:74%}
+bdi{font-weight:700;letter-spacing:1px;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+strong{font:900 min(46px,calc(478px / var(--n)))/1.1 'Noto Serif CJK SC',serif;color:var(--number,#261d29);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin-left:auto}small{font-size:24px;margin-left:10px}
+footer{height:94px;padding-top:6px}footer svg{width:100%}

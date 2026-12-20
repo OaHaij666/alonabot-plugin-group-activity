@@ -1,0 +1,63 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+main {
+  width: 960px;
+  background: #fcfdfb;
+  color: #203d40;
+  font: 36px/1.4 'Noto Sans CJK SC', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 0 8px 65px;
+  background: url(lake.webp) no-repeat center / cover;
+}
+h1 { font: 700 64px/1.3 'Noto Serif CJK SC', serif; letter-spacing: .06em; }
+html[lang="en"] h1 { font: bold 47px/1.25 'Liberation Serif', serif; letter-spacing: 0; }
+time { margin: 12px 0 0 4px; color: #56746f; font: 30px 'Liberation Sans', sans-serif; letter-spacing: .08em; }
+ol { padding: 0 66px 40px 54px; }
+li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 108px;
+  column-gap: 26px;
+}
+li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 190px;
+  right: 0;
+  height: 1px;
+  background: #dce6e2;
+}
+.rank {
+  display: grid;
+  place-items: center;
+  flex: 0 0 68px;
+  text-align: center;
+  color: #6c8381;
+  font: 38px/68px 'Liberation Serif', serif;
+}
+[data-rank="1"] { --ink: #205750; --seal: 68px; }
+[data-rank="2"] { --ink: #47756e; --seal: 62px; }
+[data-rank="3"] { --ink: #62827c; --seal: 58px; }
+:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) .rank { color: white; font-weight: bold; }
+.rank > * { grid-area: 1/1; }
+.rank i {
+  width: var(--seal);
+  height: var(--seal);
+  background: var(--ink);
+  mask: url(seal.png) no-repeat center / contain;
+}
+.portrait { flex: 0 0 70px; height: 70px; border-radius: 50%; overflow: hidden; background: #e8efeb url(lake.webp) 78% 52% / 360px auto; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+bdi { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+strong { color: #294b4a; font: min(43px, var(--size))/1 'Liberation Sans', sans-serif; }
+[data-rank="1"] :is(strong, bdi) { color: var(--ink); font-weight: bold; }
+small { margin-left: -15px; color: #677f7a; font-size: 25px; }
+.no-avatars li + li::before { left: 94px; }

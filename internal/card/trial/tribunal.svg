@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 425">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#8f1649" stop-opacity=".48"/><stop offset="1" stop-color="#480e32" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gem" x2=".3" y2="1"><stop stop-color="#ff5686"/><stop offset="1" stop-color="#a2003a"/></linearGradient>
+  <g id="rose" fill="none" stroke="#cfb1b8" stroke-width="1.8">
+   <path id="lancet" d="M0-239Q-96-158 0-58Q96-158 0-239ZM0-213Q-59-155 0-91Q59-155 0-213ZM0-178Q-27-156 0-132Q27-156 0-178Z"/>
+   <use href="#lancet" transform="rotate(30)"/><use href="#lancet" transform="rotate(60)"/><use href="#lancet" transform="rotate(90)"/><use href="#lancet" transform="rotate(120)"/><use href="#lancet" transform="rotate(150)"/><use href="#lancet" transform="rotate(180)"/><use href="#lancet" transform="rotate(210)"/><use href="#lancet" transform="rotate(240)"/><use href="#lancet" transform="rotate(270)"/><use href="#lancet" transform="rotate(300)"/><use href="#lancet" transform="rotate(330)"/>
+   <circle r="240"/><circle r="250" stroke-width="5"/><circle r="259"/><circle r="272" stroke-dasharray="1 7" stroke-width="8"/><circle r="54"/>
+  </g>
+  <g id="wing">
+   <path fill="url(#gem)" d="M-1-2Q-24-45-51-40L-41-15L-46-13Q-39 3-16 1Q-40 11-33 23L-27 19L-20 35Q-5 23-1 6Z"/>
+   <path fill="#75072c" d="M-2-2L-47-37L-19-8L-39-13ZM-2 3L-28 14L-16 13L-20 31Z"/>
+   <path fill="none" stroke="#ff6786" d="M0 0Q-3-18-13-20"/>
+  </g>
+  <g id="butterfly"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/><path d="M0-8L0 13" stroke-width="4" stroke="#400b23"/></g>
+  <g id="balance" stroke="#f6e2da" fill="none">
+   <path stroke-width="2.5" d="M0-19V29M-112 6Q-94-6-64 2C-24 15-13-20 0-11C13-20 24 15 64 2Q94-6 112 6M-86 1L-108 44H-64ZM86 1L64 44H108Z"/>
+   <path fill="#f6e2da" d="M-109 45Q-86 70-63 45ZM63 45Q86 70 109 45ZM0 8L-12 32H12ZM-7-14L0-28L7-14L0-2Z"/>
+   <path stroke-width="1.2" d="M-66 38H-10L0 46L10 38H66M-108 16L-92 9M108 16L92 9M-122 8L-112 1L-107 8L-112 13ZM122 8L112 1L107 8L112 13Z"/>
+   <path d="M0-19L4-13L0-8L-4-13Z" stroke="none" fill="#c31c46"/>
+  </g>
+  <g id="iron" fill="#16111f" stroke="#9a8298" stroke-width="1.4">
+   <path d="M0 0H222Q128 14 84 55Q102 28 140 15Q81 24 58 63Q73 29 96 19C54 17 25 60 16 102Q19 148 0 202Z"/>
+   <path fill="none" d="M0 4Q24 106 129 16M12 0C46 82 86 12 43 12Q21 16 37 36Q48 40 53 26Q50 20 46 24M11 50Q-9 104 59 45M64 26L81 10L130 4"/>
+   <path fill="#b9224f" d="M18 0L33 13L18 37L4 13Z"/>
+  </g>
+ </defs>
+ <circle cx="705" cy="203" r="320" fill="url(#glow)"/><use href="#rose" transform="translate(711 208) scale(.91)" opacity=".19"/>
+ <use href="#iron" transform="translate(959 1) scale(-1 1)"/><use href="#iron" transform="translate(1 1) scale(.58)"/>
+ <use href="#balance" transform="translate(708 54) scale(.91)"/>
+ <use href="#butterfly" transform="translate(451 83) rotate(29) scale(.48)"/>
+ <use href="#butterfly" transform="translate(871 97) rotate(-32) scale(.32)"/>
+ <use href="#butterfly" transform="translate(553 285) rotate(-12) scale(.29)"/>
+ <use href="#butterfly" transform="translate(851 316) rotate(18) scale(.54)"/>
+ <use href="#butterfly" transform="translate(888 284) rotate(37) scale(.18)"/>
+ <g fill="#f4e0d5"><path d="M593 112H823L735 114L708 121L681 114ZM595 276H821L735 274L708 268L681 274Z"/></g>
+ <g fill="none" stroke="#dac3bb" stroke-width="1.4">
+  <path d="M24 367H417L439 377H521L543 367H936M44 373H391L432 385H528L569 373H916"/>
+  <path d="M12 367L24 362L36 367L24 372ZM924 367L936 362L948 367L936 372Z"/>
+  <path d="M477 384Q418 327 377 357Q422 335 461 384L480 405L499 384Q538 335 583 357Q542 327 483 384"/>
+ </g>
+ <use href="#butterfly" transform="translate(480 378) scale(.83)"/>
+</svg>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{.Lang}}"><head><meta charset="utf-8"><title>{{.Title}}</title><link rel="stylesheet" href="minimal/space.css"></head>
+<body>
+<main>
+  <header><h1>{{.Title}}</h1>{{if .Date}}<time>{{.Date}}</time>{{end}}</header>
+  {{$hasAvatar := false}}{{range .Rows}}{{if .Avatar}}{{$hasAvatar = true}}{{break}}{{end}}{{end}}
+  <ol>
+    {{range .Rows}}
+    <li data-rank="{{.Rank}}">
+      <span>{{printf "%02d" .Rank}}</span>
+      {{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else if $hasAvatar}}<svg viewBox="0 0 64 64" aria-hidden="true"><circle fill="#eff1f5" cx="32" cy="32" r="32"/><g fill="#9fa7b5"><circle cx="32" cy="24" r="10"/><path d="M14 50C14 31 50 31 50 50Z"/></g></svg>{{end}}
+      <bdi dir="auto">{{.Name}}</bdi>
+      <strong style="--n:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+      <i style="width:{{.Percent}}%"></i>
+    </li>
+    {{end}}
+  </ol>
+</main>
+</body></html>

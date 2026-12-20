@@ -1,0 +1,25 @@
+<!doctype html><html lang="{{.Lang}}"><head><meta charset="utf-8"><title>{{.Title}}</title><link rel="stylesheet" href="trial/record.css"></head>
+<body><main>
+<header>
+ <img src="trial/ema.webp" alt="樱羽艾玛">
+ <div class="title"><h1>{{.Title}}</h1>{{if .Date}}<time>{{.Date}}</time>{{end}}</div>
+</header>
+<ol>{{range .Rows}}
+ <li data-rank="{{.Rank}}">
+  <div class="mark">{{if le .Rank 3}}<svg data-icon="sigil" viewBox="0 0 90 90">{{template "sigil" .}}</svg><b>{{if eq .Rank 1}}Ⅰ{{else if eq .Rank 2}}Ⅱ{{else}}Ⅲ{{end}}</b>{{else}}{{printf "%02d" .Rank}}{{end}}</div>
+  <div class="avatar">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}<svg data-icon="moth" viewBox="0 0 100 80">{{template "moth" "#cc1a48"}}</svg>{{end}}</div>
+  <bdi dir="auto">{{.Name}}</bdi><strong style="--n:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+ </li>
+{{end}}</ol>
+<footer><svg viewBox="0 0 960 82"><g stroke="#a48d9c" fill="none"><path d="M12 14H385Q447 14 480 66Q513 14 575 14H948M92 20H375Q437 20 480 73Q523 20 585 20H868"/><path d="M357 28L420 41L439 57L418 46ZM603 28L540 41L521 57L542 46Z"/><path d="M463 48L480 6L497 48L480 60Z"/></g><g transform="translate(450 9) scale(.6)" color="#ba1446">{{template "moth" "#ba1446"}}</g></svg></footer>
+</main></body></html>
+
+{{define "moth"}}
+  <path fill="{{.}}" d="M48 37Q21 1 4 5Q6 30 22 35L15 40Q15 49 29 49Q11 71 34 66L38 77L49 52L61 77L65 66Q88 71 70 49Q84 49 84 40L77 35Q93 30 95 5Q78 1 51 37Z"/>
+  <path fill="none" stroke="#ffc6c9" stroke-width="1.5" d="M48 43L10 11M48 44L21 38M48 45L31 65M52 43L90 11M52 44L79 38M52 45L69 65"/>
+ {{end}}
+{{define "sigil"}}
+  <path fill="currentColor" stroke="#302333" stroke-width="2" d="M45 2L52 15L72 18L75 38L88 45L75 52L72 72L52 75L45 88L38 75L18 72L15 52L2 45L15 38L18 18L38 15Z"/>
+  <path fill="none" stroke="#f2dbbd" stroke-width="1.7" d="M45 11L79 45L45 79L11 45ZM22 22H68V68H22Z"/>
+  <circle fill="currentColor" stroke="#ffe6d5" r="25" cx="45" cy="45"/>
+ {{end}}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="bubble/board.css">
+<title>{{.Title}}</title>
+</head>
+<body>
+<main{{if .Podium}} class="with-podium"{{end}}>
+  <header>
+    <h1>{{.Title}}</h1>
+    {{if .Date}}<time><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="6" width="26" height="23" rx="5"/><path d="M3 13h26M10 3v6m12-6v6M10 20h4"/></svg>{{.Date}}</time>{{end}}
+  </header>
+  {{if .Podium}}
+  <ol class="podium">
+    {{range .Podium}}
+    <li data-rank="{{.Rank}}">
+      <div class="head">{{template "portrait" .}}<span class="medal">{{.Rank}}</span></div>
+      <bdi dir="auto" style="--width:{{nameWidth .Name}}">{{.Name}}</bdi>
+      <strong style="--digits:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+    </li>
+    {{end}}
+  </ol>
+  {{end}}
+  {{if .Rows}}
+  <ol class="list">
+    {{range .Rows}}
+    <li data-rank="{{.Rank}}">
+      <span class="medal">{{.Rank}}</span>
+      {{template "portrait" .}}
+      <div class="member"><bdi dir="auto">{{.Name}}</bdi><div class="track"><i style="width:{{.Percent}}%"></i></div></div>
+      <strong style="--size:{{.Size}}px">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+    </li>
+    {{end}}
+  </ol>
+  {{end}}
+</main>
+</body>
+</html>
+{{define "portrait"}}<div class="portrait"><svg data-icon="avatar" viewBox="0 0 64 64">{{template "avatar" .}}</svg>{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{end}}</div>{{end}}
+
+{{define "avatar"}}
+      <path fill="currentColor" d="M32 11c15 0 25 9 25 21S46 53 32 53q-5 0-10-2L10 55l3-10Q7 39 7 32c0-12 10-21 25-21Z"/>
+      <g fill="white"><circle cx="21" cy="32" r="3.4"/><circle cx="32" cy="32" r="3.4"/><circle cx="43" cy="32" r="3.4"/></g>
+    {{end}}

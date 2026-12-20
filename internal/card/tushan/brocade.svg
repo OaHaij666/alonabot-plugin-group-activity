@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 112">
+<defs>
+ <g id="flower" fill="none" stroke="#ffdc99" stroke-width="1.2"><path d="M0-36L21-9L21 9L0 36L-21 9L-21-9Z"/><path d="M0-26Q2-10 13-8Q8 0 13 8Q1 11 0 26Q-2 11-13 8Q-8 0-13-8Q-1-11 0-26Z"/><circle r="5"/><path d="M0-26V-5M0 26V5M-13-8L-4-2M13-8L4-2M13 8L4 2M-13 8L-4 2"/></g>
+</defs>
+<g opacity=".43"><use href="#flower" x="28" y="56"/><use href="#flower"/><use href="#flower" x="56"/><use href="#flower" y="112"/><use href="#flower" x="56" y="112"/></g>
+</svg>

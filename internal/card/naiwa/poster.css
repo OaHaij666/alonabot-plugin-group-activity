@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+body{margin:0;background:#090c13}
+main{overflow:hidden;position:relative;width:1024px;margin:auto;text-align:center;color:#fff4d6;background:#05080c;font:900 24px/1.2 'Noto Serif CJK SC','Songti SC',serif}
+.scene{position:relative;isolation:isolate;padding-top:1116px;background:linear-gradient(transparent 950px,#05080c 1069px),url(court.webp) no-repeat}
+.extended{padding-top:1570px;background:url(court.webp) no-repeat}
+/* Both crops share the same six court anchors. The party's four captions
+   sit on the ledge, below the silhouettes rather than across the costumes. */
+article{position:absolute;width:296px;transform:translate(-50%,-50%);isolation:isolate;--metal:#e3ad5e;--enamel:#33180d;--ring:44px;text-shadow:0 2px 3px #0d0501,0 0 8px #0b0101,0 0 15px #090100}
+article:before{position:absolute;content:'';z-index:-1;inset:-44px -55px;background:radial-gradient(ellipse closest-side,#0c0402f5,#130704c4 49%,#18050100 100%)}
+.king{top:356px;left:839px;width:326px;--ring:53px}
+.knight{top:938px;left:165px}
+.extended .knight{top:1009px;left:154px}
+.fire{top:1034px;left:841px}
+.jester{top:985px;left:489px}
+.marshal{top:607px;left:363px}
+.frost{top:663px;left:673px}
+.marshal,.frost{width:269px}
+.archer,.healer,.mage,.hero{top:1486px;width:234px;--metal:#a7d5dc;--enamel:#0e2534;--ring:39px}
+.archer{left:155px;top:1502px}
+.hero{left:393px}
+.healer{left:631px;top:1491px}
+.mage{left:869px;top:1502px}
+:is(.archer,.hero,.healer,.mage) .member{height:47px}
+:is(.archer,.hero,.healer,.mage) header{font-size:21px;letter-spacing:1px}
+:is(.archer,.hero,.healer,.mage) header:before,:is(.archer,.hero,.healer,.mage) header:after{width:19px}
+:is(.archer,.hero,.healer,.mage):before{inset:-16px -22px}
+article[data-rank="1"]{--metal:#ffda73;--enamel:#751410}
+article[data-rank="2"]{--metal:#e4f6ff;--enamel:#273c56}
+article[data-rank="3"]{--metal:#ffac75;--enamel:#64230c}
+header{font-size:22px;display:flex;justify-content:center;align-items:center;letter-spacing:3px;color:#ffd78a;height:43px}
+header:before,header:after{content:'';width:31px;height:8px;background:linear-gradient(90deg,transparent,#ffbe54 62%,#fff2bf);clip-path:polygon(0 48%,70% 38%,84% 0,100% 50%,84% 100%,70% 62%,0 52%);margin-right:7px}
+header:after{transform:rotate(180deg);margin:0 0 0 4px}
+i{font-style:normal;letter-spacing:0}
+header i{display:grid;place-items:center;position:relative;width:42px;height:42px;margin-right:7px;color:var(--metal);font:bold 27px/1 Georgia,'Times New Roman',serif;padding-bottom:2px;filter:drop-shadow(0 1px 3px #100400);text-shadow:0 2px 2px #100400}
+header svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+article[data-rank="10"] i{font-size:22px}
+.member,li{display:flex;align-items:center;gap:9px}
+.member{justify-content:center;height:54px}
+.portrait{flex:none;width:var(--ring);height:var(--ring);border-radius:50%;border:2px solid var(--metal);background:#321811 center/cover;overflow:hidden;box-shadow:0 1px 5px #120404}
+.portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+b{min-width:0;line-height:1.33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;color:#fff6d6}
+.count{color:#ffcf77;font-size:20px;line-height:1}
+strong{font-family:Georgia,'Times New Roman',serif}
+.king header{font-size:26px;letter-spacing:5px;height:51px}
+.king header i{width:50px;height:50px;font-size:32px}
+.king .member{height:68px}
+html[lang="en"] header{letter-spacing:.5px;font-size:21px}
+/* A compact two-column cast roll takes only the rock space it needs. */
+ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:54px;position:relative;margin:0;padding:5px 48px 0;list-style:none;background:linear-gradient(#04070b00,#07090ede 17%,#06080ced);text-shadow:0 1px 4px black}
+li{height:38px;--ring:30px;--metal:#dca563;font-size:22px}
+li:only-child{grid-column:span 2;justify-self:center;max-width:550px}
+li i{width:33px;flex:none;color:#f6c57c}
+li strong{color:#ffce87;margin-left:auto;white-space:nowrap}
+footer{display:flex;align-items:center;justify-content:center;position:relative;height:74px;letter-spacing:6px;font-size:25px;color:#f5d5a0;text-shadow:0 1px 4px #110702;background:linear-gradient(transparent,#05080ce8)}
+ol+footer{background:linear-gradient(#06080ced,#05080c)}
+time{font:normal 25px Georgia,'Times New Roman',serif;letter-spacing:2px}
+time:before{content:'';display:inline-block;vertical-align:4px;width:7px;height:7px;transform:rotate(45deg);background:#ffc566;margin:0 24px 0 18px}
+footer:before,footer:after{content:'';width:96px;height:9px;background:linear-gradient(90deg,transparent,#d79948 85%,#fff3c0);clip-path:polygon(0 48%,88% 32%,94% 0,100% 50%,94% 100%,88% 68%,0 52%);margin:0 20px}
+footer:after{transform:rotate(180deg)}

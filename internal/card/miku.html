@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="miku/stage.css">
+<title>{{.Title}}</title>
+</head>
+<body>
+<main>
+ <header>
+  <svg class="score" viewBox="0 0 960 570" aria-hidden="true">
+   <g fill="none" stroke="#fff" stroke-width="2" opacity=".8">
+    <path id="music" d="M-36 76Q217 215 397 141T770 137Q865 172 1026 69"/>
+    <use href="#music" y="12"/><use href="#music" y="24"/><use href="#music" y="36"/><use href="#music" y="48"/>
+   </g>
+   <g stroke="white" stroke-width="6" paint-order="stroke" fill="#ff5799">
+    <g transform="translate(70 56) rotate(20) scale(.77)">{{template "note" .}}</g>
+    <g transform="translate(407 86) rotate(-14) scale(.85)">{{template "note" .}}</g>
+    <g fill="#ffe163" transform="translate(464 44) rotate(13) scale(.62)">{{template "note" .}}</g>
+    <g fill="#ffcc44" transform="translate(903 265) rotate(18) scale(.94)">{{template "note" .}}</g>
+   </g>
+   <g fill="white"><g transform="translate(124 57)">{{template "glint" .}}</g><g transform="translate(472 222)">{{template "glint" .}}</g><g transform="translate(925 47)">{{template "glint" .}}</g><g transform="translate(394 301)">{{template "glint" .}}</g></g>
+  </svg>
+  <div class="heading">
+   <div class="period"><svg data-icon="phones" viewBox="0 0 72 72">{{template "phones" .}}</svg>{{.Period}}</div>
+   <h1 aria-label="{{.Title}}"><img src="miku/title-{{if eq .Lang "en"}}en{{else}}zh{{end}}.png" alt="{{.Title}}"></h1>
+   {{if .Date}}<time>{{.Date}}</time>{{end}}
+  </div>
+  <img class="singer" alt="初音未来" src="miku/singer.webp">
+
+ </header>
+ <section>
+  <div class="console" aria-hidden="true">
+   <svg viewBox="0 0 960 86">
+    <g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+     <path id="skip" d="M45 27h2v23h-2zm6 11.5 17-11v22z"/>
+     <use href="#skip" transform="translate(224 0) scale(-1 1)"/>
+     <circle cx="112" cy="38.5" r="26" fill="#ff5289" stroke="none"/>
+     <path d="M106 28l17 10.5L106 49Z" fill="white" stroke="white"/>
+    </g>
+    <path stroke="#b2dfdf" stroke-width="7" stroke-linecap="round" d="M217 39H437"/>
+    <path stroke="#00b7b1" stroke-width="7" stroke-linecap="round" d="M217 39H313"/><circle cx="313" cy="39" r="10" fill="white" stroke="#00b7b1" stroke-width="5"/>
+    <g stroke="#00b9b6" stroke-width="6.5" stroke-linecap="round"><path d="M721 34v10m12-16v22m12-31v40m12-26v12m12-16v20m12-31v42m12-31v20m12-13v6m12-14v22m12-28v34m12-25v16m12-12v8m12-15v22m12-27v32m12-28v24m12-18v12"/></g>
+   </svg>
+  </div>
+  <ol style="--digits:{{.Digits}}px">{{range .Rows}}
+   <li data-rank="{{.Rank}}">
+    <div class="track">{{if eq .Rank 1}}<svg data-icon="crown" viewBox="0 0 65 47">{{template "crown" .}}</svg>{{else if le .Rank 3}}<svg data-icon="star" viewBox="0 0 50 50">{{template "star" .}}</svg>{{end}}{{printf "%02d" .Rank}}</div>
+    <div class="cover">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}<svg data-icon="phones" viewBox="0 0 72 72">{{template "phones" .}}</svg>{{end}}</div>
+    <div class="member"><b dir="auto">{{.Name}}</b><div class="meter"><i style="width:{{.Percent}}%"></i></div></div>
+    <strong style="font-size:{{.Size}}px">{{.Count}}</strong>
+    <svg class="level" data-icon="level" viewBox="0 0 50 50">{{template "level" .}}</svg>
+   </li>{{end}}</ol>
+ </section>
+ <footer aria-hidden="true"></footer>
+</main>
+</body></html>
+
+{{define "phones"}}<path fill="none" stroke="currentColor" stroke-width="6" d="M9 51V34a27 27 0 0 1 54 0v17"/><path fill="currentColor" d="M2 37l17-4 7 27-14 4-8-9zm68 0-17-4-7 27 14 4 8-9z"/><path fill="none" stroke="currentColor" stroke-width="4" d="M31 42v11m9-17v21"/>{{end}}
+{{define "level"}}<path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M5 21v9M15 12v26M25 5v40M35 15v20M45 20v10"/>{{end}}
+{{define "crown"}}<path fill="#ffe773" stroke="#16315a" stroke-width="3.5" d="M4 9l16 9L31 3l13 15 16-9-6 28-43 1Z"/><path stroke="#ff627d" stroke-width="4" d="M12 43h42"/><path fill="#ff5886" d="M31 15l6 8-6 8-6-8Z"/>{{end}}
+{{define "star"}}<path fill="currentColor" d="M25 0 32 16 50 18 36 30 41 48 25 38 9 48 13 30 0 18 18 16Z"/>{{end}}
+{{define "note"}}<path d="M20 0v39c-9-4-23 2-20 12 2 10 26 7 26-6V16c7 2 12 8 11 17C50 11 30 16 26 0Z"/>{{end}}
+{{define "glint"}}<path d="M0-28Q3-4 21 0 3 4 0 28-3 4-21 0-3-4 0-28"/>{{end}}

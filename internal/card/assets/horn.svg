@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 410">
+ <defs>
+  <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle r="2" cx="3" cy="3"/></pattern>
+  <pattern id="cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><path fill="#fff" d="M0 0h2v6H0z"/></pattern>
+  <path id="star" d="M0-55 12-15 56-19 21 9 36 47 0 22-36 47-21 9-56-19-12-15Z"/>
+ </defs>
+ <!-- Jagged screen-printed burst -->
+ <path d="M239 354 26 371 157 295 7 279 146 220 2 113 197 133 15-15 226 71 195-9 316 83 407-30 390 81 546-2 452 110 545 82 489 202 573 270 450 270 523 364 334 306Z"/>
+ <path fill="white" d="m140 261-75 11 112-62L74 144l134 41-24-88 120 29 95-115-21 101L514 44l-99 100 97-18-80 98 92 81-225-44-165 62 72-71z"/>
+ <path fill="#f30d27" d="m295 173 86-120-22 91 135-85-116 137 114-27-78 83-160-42-139 81z"/>
+ <path fill="url(#dot)" d="m299 177 73-97-9 72 106-64-98 122 120-25-89 66z"/>
+ <g transform="rotate(22 290 200)">
+  <!-- Handle and switch -->
+  <path stroke="white" stroke-width="18" d="M327 231h81l-18 129 7 22-11 12h-67l-11-18 21-66-31-7z"/>
+  <path d="M327 231h81l-18 129 7 22-11 12h-67l-11-18 21-66-31-7z"/>
+  <path fill="white" d="M350 268h38l-19 98 12 15h-57l23-83-2-7zM316 262h23v34h-26z"/>
+  <path d="m352 287 30-4-18 88-24 2z"/><path fill="url(#cut)" d="m352 302 22-6-13 63-22 6z"/>
+  <!-- Motor casing -->
+  <path stroke="white" stroke-width="19" d="M345 129h105q70 57 0 135H345Z"/>
+  <path d="M345 129h105q70 57 0 135H345Z"/>
+  <path fill="white" d="M388 140h56q46 47 2 112h-64z"/>
+  <path stroke="black" stroke-width="7" fill="none" d="M403 152q21 30 5 75m11-75q21 30 5 75m10-75q21 30 5 75"/>
+  <path fill="url(#dot)" d="m390 221 72-13-14 47h-58z"/>
+  <!-- Enamel bell -->
+  <path stroke="white" stroke-width="24" d="M156 35q114 87 222 85 55 62 0 150-129 10-222 87z"/>
+  <path d="M156 35q114 87 222 85 55 62 0 150-129 10-222 87z"/>
+  <path fill="white" d="M190 74q120 61 181 57 41 62-2 128-114 12-199 72z"/>
+  <path fill="#f30d27" d="M191 80q97 55 156 56 42 56 0 115-100 26-166 67z"/>
+  <path fill="url(#dot)" d="m224 232 126-10-3 29-167 67z"/>
+  <path d="M190 278q78-45 170-43l-13 16q-87 19-160 65zM201 82q74 44 145 53l13 23-121-38z"/>
+  <use href="#star" stroke="black" stroke-width="9" fill="white" transform="translate(294 191) rotate(-31) scale(.91 1.04)"/>
+  <use href="#star" transform="translate(294 191) rotate(-31) scale(.38 .46)"/>
+  <!-- Concentric ink rings around the speaker -->
+  <ellipse cx="152" cy="195" rx="102" ry="168" stroke="white" stroke-width="13"/>
+  <ellipse cx="152" cy="195" rx="94" ry="159" fill="white"/>
+  <ellipse cx="147" cy="195" rx="82" ry="150"/>
+  <ellipse cx="143" cy="195" rx="74" ry="138" fill="#f30d27"/>
+  <ellipse cx="135" cy="195" rx="68" ry="133"/>
+  <path fill="url(#cut)" d="M119 71Q44 203 124 321 16 208 119 71"/>
+  <path fill="white" d="M110 149q72 28 84 21l1 47-85 20Z"/>
+  <path fill="url(#dot)" d="m110 202 85-6v21l-85 20z"/>
+  <ellipse fill="white" cx="110" cy="193" rx="27" ry="45"/><ellipse cx="106" cy="193" rx="18" ry="34"/>
+  <path fill="#f30d27" d="M106 166q-16 24-1 55-27-32 1-55"/>
+  <path fill="white" d="M163 90q32 38 28 72l-11-30 2 19zM181 231l13-9-17 44zM228 100q18 19 20 70l-7-23 2 24z"/>
+ </g>
+ <path fill="white" d="M121 119 10 39 79 48 28-2 92 25 61 26 99 70 67 62Z M102 147 12 119 42 163 28 140Z M109 183 28 181 50 197 8 215 69 206 58 195Z" stroke="black" stroke-width="6" paint-order="stroke"/>
+ <use href="#star" fill="white" transform="translate(377 57) rotate(18) scale(.46)"/>
+ <use href="#star" fill="white" stroke="black" stroke-width="6" transform="translate(465 123) rotate(-14) scale(.84)"/>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "name": "群发言榜",
+    "description": "统计群成员发言次数，群内 @机器人 加榜名查询，支持定时推送。"
+  },
+  "commands": {
+    "发言推送": {"description": "管理本群的定时榜单"}
+  },
+  "config": {
+    "push_plans": {
+      "description": "定时推送",
+      "hint": "添加一行，选择群聊后保存，默认每天 09:00 发昨日榜，空榜不发。每群限一条计划，会替换该群原有的命令计划。",
+      "items": {
+        "groups": {"description": "推送到哪些群（可多选）", "hint": "搜索群名或群号。找不到群？先在群里发一条消息，让机器人收到。"},
+        "frequency": {"description": "发送频率", "labels": ["每天", "每周一", "每月 1 日"]},
+        "time": {"description": "发送时间（北京时间）", "hint": "24 小时制，例如 08:30 或 21:00。"},
+        "period": {"description": "发送哪张榜", "labels": ["自动（按频率发昨日榜、上周榜或上月榜）", "今日发言榜", "昨日发言榜", "本周发言榜", "上周发言榜", "本月发言榜", "上月发言榜", "总发言榜"]},
+        "enabled": {"description": "启用这条计划", "hint": "关闭后暂停推送，保留设置。"}
+      }
+    },
+    "image_enabled": {"description": "发送图片榜单", "hint": "使用 Core 配置的 HTML 渲染服务。未配置或出图失败时发送文字榜。"},
+    "render_engine": {"description": "渲染引擎", "hint": "官方标准服务默认使用 Blitz。需要浏览器排版时可选 Chromium。指定的引擎须已在渲染服务中启用。", "labels": ["跟随渲染服务", "Blitz", "Chromium"]},
+    "theme": {"description": "榜单风格", "hint": "查询和定时推送共用。选择「随机」可指定参与随机的主题。", "labels": ["女神异闻录5", "初音未来", "奶娃", "远山", "气泡", "小猪农场", "蓝色大肥鱼", "狐妖小红娘", "极简主义", "魔法少女的魔女裁判", "随机"]},
+    "random_themes": {"description": "随机范围（可多选）", "hint": "只从勾选的主题中随机，不勾选则使用全部主题。每次出图独立抽取，可能连续重复。", "labels": ["女神异闻录5", "初音未来", "奶娃", "远山", "气泡", "小猪农场", "蓝色大肥鱼", "狐妖小红娘", "极简主义", "魔法少女的魔女裁判"]},
+    "qq_avatars": {"description": "显示 QQ 群成员头像", "hint": "仅 OneBot 11。插件用榜上成员的 QQ 号向 q1.qlogo.cn 获取头像，加载失败时使用本地样式。关闭后，远山和极简主义隐藏头像列，其他主题使用本地图标。"},
+    "top_n": {"description": "榜单展示人数", "hint": "查询和定时推送使用相同的上限。"}
+  },
+  "messages": {
+    "rank.usage": "在群里 @机器人 后发送：今日发言榜、昨日发言榜、本周发言榜、上周发言榜、本月发言榜、上月发言榜或总发言榜。",
+    "rank.group_only": "请在群聊中使用。",
+    "rank.failed": "暂时无法读取发言榜，请稍后重试。",
+    "rank.empty": "这段时间还没有记录到群发言。",
+    "rank.member": "未命名成员",
+    "rank.row": "{rank}. {name} — {count} 条",
+    "rank.period.today": "今日发言榜",
+    "rank.period.yesterday": "昨日发言榜",
+    "rank.period.this_week": "本周发言榜",
+    "rank.period.last_week": "上周发言榜",
+    "rank.period.this_month": "本月发言榜",
+    "rank.period.last_month": "上月发言榜",
+    "rank.period.total": "总发言榜",
+    "push.usage": "用法：/发言推送 每天 09:00 昨日；也支持「每周一」和「每月1日」。查询设置用 /发言推送 状态，取消用 /发言推送 关闭。",
+    "push.not_set": "本群尚未开启定时发言榜。也可在 WebUI 的「群发言榜 → 配置 → 定时推送」添加计划。",
+    "push.managed": "本群由 WebUI 管理。请在「群发言榜 → 配置 → 定时推送」修改或暂停。",
+    "push.paused": "本群的定时推送已暂停。",
+    "push.pending": "推送计划尚未同步到调度器，请稍后重查，若仍未生效请检查插件日志。",
+    "push.summary": "本群定时推送：{frequency} {time}（{zone}），发送{period}。",
+    "push.off": "本群定时发言榜已关闭，不影响统计和手动查询。",
+    "push.failed": "暂时无法读写群发言榜的定时设置，请稍后重试。",
+    "push.daily": "每天",
+    "push.weekly": "每周一",
+    "push.monthly": "每月 1 日"
+  }
+}

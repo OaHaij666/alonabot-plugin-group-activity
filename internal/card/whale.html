@@ -1,0 +1,41 @@
+<!doctype html><html lang="{{.Lang}}"><head><meta charset="utf-8"><title>蓝色大肥鱼 · 就一碗！</title><link rel="stylesheet" href="whale/issue.css"></head>
+<body><main>
+<header>
+ <div class="desk"><img src="whale/desk.webp" alt="鲸鱼娘正在电脑前统计发言"><div class="thought">数完这条<br>就去吃饭。</div><em>哒哒哒…</em></div>
+ <div class="shock"><img src="whale/shock.webp" alt="震惊"><div class="lines"></div></div>
+ {{with .Rows}}
+ <div class="burst"></div>
+ <div class="voice">
+   {{if and (gt (len .) 1) (eq (index . 1).Rank 1)}}等等……<br>并列第一？！
+   {{else if gt (len (index . 0).Count) 4}}这位的手<br>不酸吗？！
+   {{else if lt (len (index . 0).Count) 2}}数完了？<br>能开饭了？！
+   {{else}}光榜首就<br><b>{{(index . 0).Count}}</b> 条？！{{end}}
+ </div>
+ {{end}}
+</header>
+<section{{if not .Date}} class="undated"{{end}}><h1>{{.Title}}</h1>{{if .Date}}<time>{{.Date}}</time>{{end}}</section>
+<ol>
+{{range .Rows}}
+<li data-rank="{{.Rank}}">
+ <span class="place">{{if le .Rank 3}}<svg data-icon="bowl" viewBox="0 0 86 80">{{template "bowl" .}}</svg>{{end}}<b>{{.Rank}}</b></span>
+ <div class="avatar">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}<svg data-icon="fish" viewBox="0 0 96 84">{{template "fish" .}}</svg>{{end}}</div>
+ <bdi dir="auto">{{.Name}}</bdi>
+ <span class="dots"></span>
+ <strong style="--digits:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+</li>{{end}}
+</ol>
+<footer>
+ <div class="big"><img src="whale/bowl.webp" alt="鲸鱼娘抱着巨大的饭碗问能不能去你家吃饭，只吃一碗"></div>
+ <div class="full"><img src="whale/full.webp" alt="鲸鱼娘吃饱了摸摸肚子"></div>
+ <aside>完</aside>
+</footer></main></body></html>
+
+{{define "bowl"}}
+  <path d="M10 33Q4 24 16 21Q15 11 28 14Q32 4 40 9Q49 0 55 12Q70 8 69 19Q82 19 76 33Z" fill="white" stroke="#111e41" stroke-width="3.5"/>
+  <path d="M7 29H79Q75 62 55 66L59 74H27L31 66Q11 62 7 29Z" fill="currentColor" stroke="#111e41" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M22 22l6-2m12-3 4 1m12 2 4 1" stroke="#bacdea" stroke-linecap="round" stroke-width="3"/>
+ {{end}}
+{{define "fish"}}
+  <path fill="currentColor" d="M9 45C9 13 58 8 70 47Q77 53 80 40Q66 32 70 20Q81 21 84 30Q96 12 96 21Q96 36 86 40C86 78 7 92 9 45Z"/>
+  <path fill="#fff" d="M10 49Q22 61 68 60Q36 82 17 63Z"/><circle fill="#fff" cx="27" cy="42" r="4"/><path d="M34 13Q31 1 24 6M39 13Q43 3 48 8" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+ {{end}}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="shan/lake.css">
+<title>{{.Title}}</title>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{.Title}}</h1>
+    {{if .Date}}<time>{{.Date}}</time>{{end}}
+  </header>
+  {{$hasAvatar := false}}{{range .Rows}}{{if .Avatar}}{{$hasAvatar = true}}{{break}}{{end}}{{end}}
+  <ol{{if not $hasAvatar}} class="no-avatars"{{end}}>
+    {{range .Rows}}
+    <li data-rank="{{.Rank}}">
+      <span class="rank">{{if le .Rank 3}}<i></i>{{end}}<span>{{.Rank}}</span></span>
+      {{if $hasAvatar}}<div class="portrait">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{end}}</div>{{end}}
+      <bdi dir="auto">{{.Name}}</bdi>
+      <strong style="--size:{{.Size}}px">{{.Count}}</strong>
+      {{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}
+    </li>
+    {{end}}
+  </ol>
+</main>
+</body>
+</html>

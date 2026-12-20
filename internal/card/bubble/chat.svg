@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 246">
+ <defs>
+  <path id="bubble" d="M-32-68H32C75-68 97-38 97 1S74 69 32 69H8L-30 96Q-41 103-40 91L-37 69C-77 67-97 38-97 1S-74-68-32-68Z"/>
+  <radialGradient id="blue" cx="32%" cy="14%" r="90%">
+   <stop stop-color="#a9fffc"/><stop offset=".5" stop-color="#48e6ff"/><stop offset=".82" stop-color="#25baff"/><stop offset="1" stop-color="#4985ff"/>
+  </radialGradient>
+  <radialGradient id="pearl" cx="32%" cy="14%" r="85%">
+   <stop stop-color="#fff"/><stop offset=".56" stop-color="#f1ebff"/><stop offset=".86" stop-color="#cac1ff"/><stop offset="1" stop-color="#a599f5"/>
+  </radialGradient>
+  <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#4645dc" stop-opacity=".4"/></linearGradient>
+  <radialGradient id="dot" cx="25%" cy="10%" r="94%"><stop stop-color="#ac98ff"/><stop offset=".7" stop-color="#7460ff"/><stop offset="1" stop-color="#5443dc"/></radialGradient>
+  <linearGradient id="heart" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcffff"/></linearGradient>
+  <filter id="shade" x="-50%" y="-50%" width="220%" height="240%"><feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#30209f" flood-opacity=".28"/></filter>
+  <filter id="soft" x="-50%" y="-50%" width="220%" height="240%"><feGaussianBlur stdDeviation="3"/></filter>
+  <g id="bead"><circle r="13" cy="4" fill="#4c34b7" opacity=".4" filter="url(#soft)"/><circle r="13" fill="url(#dot)"/></g>
+  <path id="spark" d="M0-19Q2-2 15 0 2 2 0 19-2 2-15 0-2-2 0-19Z"/>
+ </defs>
+ <g transform="translate(222 92) rotate(13) scale(-.8 .8)" filter="url(#shade)">
+  <use href="#bubble" fill="#298de4" y="6"/><use href="#bubble" fill="url(#blue)" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M0-19C29-57 78-8 0 35-78-8-29-57 0-19" fill="url(#heart)"/>
+ </g>
+ <g transform="translate(122 120) rotate(-13) scale(.93)" filter="url(#shade)">
+  <use href="#bubble" fill="#9887ef" y="7"/><use href="#bubble" fill="url(#pearl)" stroke="url(#rim)" stroke-width="3"/>
+  <use href="#bead" x="-42"/><use href="#bead"/><use href="#bead" x="42"/>
+ </g>
+ <use href="#spark" fill="#fff" x="43" y="53"/>
+ <use href="#spark" fill="#c2ffff" transform="translate(260 190) scale(.75)"/>
+ <circle fill="#e6e1ff" cx="306" cy="59" r="5"/>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "metadata": {"name": "Group activity leaderboard"},
+  "messages": {
+    "rank.usage": "Mention the bot and send activity followed by a period, e.g. @bot activity today.",
+    "rank.group_only": "This command is available in group chats only.",
+    "rank.failed": "Could not load the activity leaderboard. Try again later.",
+    "rank.empty": "No group messages were recorded for this period.",
+    "rank.member": "Unnamed member",
+    "rank.row": "{rank}. {name} — {count} messages",
+    "rank.period.today": "Today's activity",
+    "rank.period.yesterday": "Yesterday's activity",
+    "rank.period.this_week": "This week's activity",
+    "rank.period.last_week": "Last week's activity",
+    "rank.period.this_month": "This month's activity",
+    "rank.period.last_month": "Last month's activity",
+    "rank.period.total": "All-time activity",
+    "push.usage": "Use /activity-push daily 09:00 yesterday. Also supports weekly (Monday) and monthly (1st). Use /activity-push status or /activity-push off.",
+    "push.not_set": "This group does not have a scheduled leaderboard. You can also add one in WebUI → Group activity leaderboard → Configuration → Scheduled leaderboards.",
+    "push.managed": "Managed in WebUI. To change or pause, go to Group activity leaderboard → Configuration → Scheduled leaderboards.",
+    "push.paused": "Scheduled leaderboards are paused for this group.",
+    "push.pending": "The schedule is not synced yet. Check again shortly, then check the plugin logs if needed.",
+    "push.summary": "Scheduled for {frequency} at {time} ({zone}): {period}.",
+    "push.off": "Scheduled leaderboards are off. Counting and manual queries remain available.",
+    "push.failed": "Could not read or change the schedule. Try again later.",
+    "push.daily": "every day",
+    "push.weekly": "every Monday",
+    "push.monthly": "the first of each month"
+  }
+}

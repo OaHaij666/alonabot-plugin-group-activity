@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/board.css">
+<title>{{.Title}}</title>
+<main>
+  <header>
+    <div class="emblem"></div>
+    <svg class="stars" viewBox="0 0 960 350" aria-hidden="true">
+      <g fill="black" stroke="white" stroke-width="5" transform="translate(409 30) rotate(-16) scale(1.38)">{{template "star" .}}</g>
+      <g fill="white" transform="translate(400 10) rotate(14) scale(.49)">{{template "star" .}}</g>
+      <g fill="white" stroke="black" stroke-width="5" transform="translate(475 190) rotate(16) scale(.87)">{{template "star" .}}</g>
+      <g fill="white" transform="translate(546 168) rotate(-9) scale(.3)">{{template "star" .}}</g>
+      <path fill="white" d="m5 84 74 9-39 19zM26 136l29-14 10 13zM290 298l274-77-46 28 119-13-232 47 44-18z"/>
+    </svg>
+    <div class="when"><strong>{{.Period}}</strong>{{if .Date}}<time>{{.Date}}</time>{{end}}</div>
+    <h1>{{range .Letters}}<span>{{.}}</span>{{end}}</h1>
+  </header>
+  <ol style="--digits:{{.Digits}}px">{{range .Rows}}
+    <li class="{{if eq .Rank 1}}winner{{else if eq .Rank 2}}second{{else if eq .Rank 3}}third{{end}}">
+      {{if or (eq .Rank 2) (eq .Rank 3)}}
+      <svg class="badge" viewBox="0 0 146 142" aria-hidden="true">
+        <g fill="currentColor" stroke="black" stroke-width="9" paint-order="stroke" transform="translate(2 13) rotate(-10 50 50) scale(1.3 1.22)">{{template "star" .}}</g>
+        {{if eq .Rank 2}}<g fill="#f30d27" stroke="black" stroke-width="16" paint-order="stroke" transform="translate(92 6) rotate(18 20 20) scale(.43)">{{template "star" .}}</g>{{end}}
+      </svg>
+      {{end}}
+      <div class="place"><span>{{.Rank}}</span>{{if eq .Rank 1}}<svg data-icon="crown" viewBox="0 0 100 80">{{template "crown" .}}</svg>{{end}}</div>
+      <div class="photo"><div><svg data-icon="mask" viewBox="0 0 100 100">{{template "mask" .}}</svg>{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{end}}</div></div>
+      <div class="member"><b dir="auto">{{.Name}}</b><div class="meter"><i style="width:{{.Percent}}%"></i></div></div>
+      <div class="count" style="font-size:{{.Size}}px">{{.Count}}</div>
+      <svg class="chat" data-icon="bubble" viewBox="0 0 60 53">{{template "bubble" .}}</svg>
+    </li>{{end}}
+  </ol>
+  <footer></footer>
+</main>
+</html>
+
+{{define "bubble"}}
+        <path fill="currentColor" fill-rule="evenodd" d="M4 4 60 0 51 38 33 39 13 53 17 39 0 40ZM12 17h7v7h-7zm12-1h7v7h-7zm12-1h7v7h-7z"/>
+      {{end}}
+{{define "crown"}}
+        <path fill="black" stroke="white" stroke-width="5" d="M2 15 32 35 48 5 66 35 96 12 83 73 17 73Z"/>
+        <path fill="#f30d27" d="m14 31 20 13 14-27 15 27 22-16-8 29H22zm9 31h53v4H23z"/>
+      {{end}}
+{{define "mask"}}
+        <path d="M0 9 38 22 50 42 65 23 100 10 94 65 74 90H26L5 65Z"/>
+        <path fill="white" d="M6 33 42 46 50 60 59 46 96 32 80 68 62 65 50 76 39 65 23 67Z"/>
+        <path d="m18 45 25 14-16-2zm65 0-26 14 17-2zM42 64h16l-8 7z"/>
+        <path fill="#f30d27" d="m29 75 20 7 22-8-21 14Z"/>
+      {{end}}
+{{define "star"}}<path d="M50 0 61 36 100 34 69 56 82 94 50 71 16 96 30 56 0 35 39 36Z"/>{{end}}

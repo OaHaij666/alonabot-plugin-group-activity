@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 164">
+ <defs>
+  <pattern id="light" patternUnits="userSpaceOnUse" width="12" height="10"><path fill="#f30d27" d="M0 1h8v4H0z"/></pattern>
+  <g id="block">
+   <path d="M0 175V60h12V39h32v6h20v63h8V81h31v22h7V60h8v-9h39v7h6v58h10V76h7V66h37v35h28v74z"/>
+   <path fill="url(#light)" d="M14 52h27v29H14zm0 40h40v48H14zm67-1h17v26H81zm40-26h30v41h-30zm60 19h13v39h-13z"/>
+   <path d="M27 46V19m-8 8h16m88 26V39h19v17m47 19V45" stroke="black" stroke-width="3" fill="none"/>
+  </g>
+  <g id="pole" stroke="black"><path d="M0 0v162" stroke-width="9"/><path d="M-32 9h63m-52 17h52M-28 4v10M27 4v10M15 24v26" stroke-width="5"/></g>
+ </defs>
+ <use href="#block" transform="translate(-12 19) rotate(-7)"/>
+ <use href="#block" transform="translate(216 34) rotate(4)"/>
+ <use href="#block" transform="translate(506 47) scale(-1 1)"/>
+ <use href="#block" transform="translate(497 20) rotate(4)"/>
+ <use href="#block" transform="translate(964 -24) scale(-1.15 1.35) rotate(-6)"/>
+ <path d="m0 136 141-19 7 11 217-7 99 13 252-26 244 25v31H0z"/>
+ <use href="#pole" transform="translate(125 27) rotate(-10)"/>
+ <use href="#pole" transform="translate(778 1) rotate(8)"/>
+ <g fill="none" stroke="black" stroke-width="2.5"><path d="M-10 1 97 41Q413 172 747 10l229 46M-10 10 158 31Q434 126 803 15l178 67M-20 59 110 56Q442 179 752 26l222-7"/><path stroke-width="5" d="M0 67 161 47Q490 173 800 32l164 75"/></g>
+ <path fill="white" d="m806 74 29-6 4-32 13 28 34-8-25 22 16 25-30-15-23 25 7-30zM884 32l16 3 11-17-1 19 18 4-17 5-1 17-10-14-17 6 11-14z"/>
+</svg>

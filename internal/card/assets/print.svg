@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1180" preserveAspectRatio="none">
+ <defs>
+  <pattern id="ink" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle r="3.3" cx="5" cy="5"/></pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0h3v9H0z"/></pattern>
+  <linearGradient id="fall"><stop stop-color="white"/><stop offset=".5"/><stop offset="1" stop-color="white"/></linearGradient>
+  <mask id="fade"><path fill="url(#fall)" d="M0 0h960v1180H0z"/></mask>
+  <path id="star" d="M0-55 10-14 53-17 17 8 31 43 0 19-36 42-20 5-54-15-11-13Z"/>
+ </defs>
+ <path fill="#ba0022" d="M0 8 504 356 0 185zm0 327 570 57L0 451zm0 254 609-226L0 801zm0 480 586-688-441 799H0zm960-21L630 389l330 290zm0-544L583 369l377 56zM197 0h101l232 363zm224 0h135l31 366z"/>
+ <path fill="url(#ink)" opacity=".48" mask="url(#fade)" d="M0 0h960v1180H0z"/>
+ <path fill="url(#hatch)" d="M0 267 640 0H502L0 140zm960 573L579 1180h191l190-152z" opacity=".63"/>
+ <path d="M0 46 313 0H0zm0 281 477-85L0 412l127-30L0 486zm960 14L643 502l317-95zm0 322L803 783l157-55zM0 819l312-97L0 908zm960 324-241 193h241z"/>
+ <path fill="white" d="M0 56 304 0H152L0 19zm0 245 286-49L0 338zm960 95-215 77 215-55zm0 296L746 819l214-105zM0 888l239-86L0 905z"/>
+ <g fill="none" stroke="black" stroke-width="12">
+  <use href="#star" transform="translate(4 646) rotate(28) scale(2.3)"/>
+  <use href="#star" transform="translate(948 970) rotate(-12) scale(2)"/>
+ </g>
+ <g fill="white">
+  <use href="#star" transform="translate(25 558) rotate(19) scale(.46)"/>
+  <use href="#star" transform="translate(914 858) rotate(-16) scale(.56)"/>
+  <use href="#star" transform="translate(29 1048) rotate(-12) scale(.33)"/>
+ </g>
+</svg>

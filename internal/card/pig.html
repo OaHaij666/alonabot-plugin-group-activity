@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="pig/farm.css">
+<title>{{.Title}}</title>
+</head>
+<body>
+<main>
+  <header>
+    <img class="farm" src="pig/farm.svg" alt="">
+    <h1 aria-label="{{.Title}}">
+      {{if eq .Lang "zh-CN"}}
+        {{range .Letters}}
+        <svg viewBox="-12 -12 124 132" data-glyph="{{.}}" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke="#cb7755" stroke-width="33" transform="translate(0 7)">{{template "glyph" .}}</g>
+          <g stroke="#fffef9" stroke-width="33"{{if eq . "日"}} fill="#fffef9"{{end}}>{{template "glyph" .}}</g>
+          <g stroke="#f25143" stroke-width="{{if or (eq . "榜") (eq . "周") (eq . "昨")}}10.5{{else}}14{{end}}">{{template "glyph" .}}</g>
+        </svg>
+        {{end}}
+      {{else}}{{.Title}}{{end}}
+    </h1>
+    {{if .Date}}<time><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="3" y="6" width="26" height="23" rx="5"/><path d="M3 14H29M10 3V9M22 3V9M11 21H14"/></svg>{{.Date}}</time>{{end}}
+  </header>
+  <ol>
+    {{$face := 0}}
+    {{range .Rows}}
+    <li data-rank="{{.Rank}}">
+      <span class="place">
+        {{if le .Rank 3}}<svg class="apple" viewBox="0 0 80 84">
+          <path d="M40 25Q40 12 33 6" fill="none" stroke="#965324" stroke-width="6" stroke-linecap="round"/>
+          <path fill="#5e9a3a" d="M41 18Q44-2 66 3Q63 19 41 18"/>
+          <path fill="{{if eq .Rank 1}}#fa5246{{else if eq .Rank 2}}#ffa323{{else}}#80ba40{{end}}" d="M40 24C-6 4-4 75 24 80Q30 82 40 79Q50 82 56 80C84 75 86 4 40 24Z"/>
+          <path stroke="#fff9de" stroke-width="5" stroke-linecap="round" fill="none" d="M16 41Q17 33 24 32"/>
+        </svg>{{end}}
+        <b>{{.Rank}}</b>
+      </span>
+      <div class="portrait">
+        {{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}
+        <svg class="piglet" viewBox="0 0 80 80">
+          <path fill="#df5280" d="M13 32Q3 13 16 12Q29 12 34 25M67 32Q77 13 64 12Q51 12 46 25"/>
+          <path fill="#ffd0ad" d="M7 46C7 9 73 9 73 46C73 78 7 78 7 46"/>
+          <path stroke="#ffa29c" stroke-width="6" stroke-linecap="round" d="M16 49h5m38 0h5"/>
+          <ellipse cx="40" cy="52" rx="14" ry="9" fill="#ff8595"/>
+          <path stroke="#512e32" stroke-width="4" stroke-linecap="round" d="M35 51v2m10-2v2"/>
+          <g fill="none" stroke="#39282e" stroke-linecap="round" stroke-width="5">
+            {{if eq $face 0}}<path d="M25 38v3m30-3v3"/>
+            {{else if eq $face 1}}<path d="M20 41q5-9 10 0m20 0q5-9 10 0"/>
+            {{else}}<path d="M20 39q5 6 10 0m20 0q5 6 10 0"/>{{end}}
+          </g>
+        </svg>
+        {{end}}
+      </div>
+      <bdi dir="auto">{{.Name}}</bdi><i></i>
+      <strong style="--digits:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+    </li>
+    {{if eq $face 0}}{{$face = 1}}{{else if eq $face 1}}{{$face = 2}}{{else}}{{$face = 0}}{{end}}
+    {{end}}
+  </ol>
+  <img class="nap" src="pig/nap.svg" alt="">
+</main>
+</body>
+</html>
+{{define "glyph" -}}
+  {{if eq . "今"}}<path d="M10 42Q34 32 49 11Q65 30 90 40M46 42l7 7M23 62H73Q69 77 51 90"/>
+  {{else if eq . "日"}}<path d="M20 85V22Q20 15 27 15H73Q80 15 80 22V85ZM22 49H78"/>
+  {{else if eq . "昨"}}<path d="M10 80V23H35V80ZM12 51H34M62 11Q58 28 46 41M57 26H91M66 28V90M67 48H87M67 70H89"/>
+  {{else if eq . "本"}}<path d="M11 30H89M50 11V90M45 31Q33 57 10 71M55 31Q70 57 90 71M34 72H66"/>
+  {{else if eq . "周"}}<path d="M9 87Q17 76 17 50V14H86V86H77M34 33H68M51 25V46M30 47H71M36 79V61H65V79Z"/>
+  {{else if eq . "上"}}<path d="M44 12V83M45 40H79M10 85H90"/>
+  {{else if eq . "月"}}<path d="M14 88Q24 75 24 50V15H78V87H65M25 38H76M25 61H76"/>
+  {{else if eq . "总"}}<path d="M31 10L37 20M69 10L63 20M20 53V29H80V53ZM17 69L10 83M34 68V79Q34 88 44 88H61Q67 88 69 80M51 64L56 70M81 67L90 80"/>
+  {{else if eq . "发"}}<path d="M21 16L14 34H89M53 10Q41 66 10 83M73 12L78 18M37 52H76Q67 76 33 90M42 55Q56 79 87 89"/>
+  {{else if eq . "言"}}<path d="M45 9L54 16M10 25H90M26 41H74M26 56H74M23 89V71H77V89Z"/>
+  {{else if eq . "榜"}}<path d="M9 31H36M23 11V89M22 33L7 62M24 42L35 53M62 8L67 14M44 21H87M52 24L56 35M78 24L73 35M43 51V40H90V51M62 49L66 55M49 59H85M60 60Q57 79 43 89M58 71H81L78 89H69"/>
+  {{end}}
+{{- end}}

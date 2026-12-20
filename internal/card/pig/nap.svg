@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 130">
+  <defs>
+    <g id="daisy">
+      <path fill="#fffdf0" d="M-4-5C-12-26 13-26 5-5C24-19 29 7 7 3C26 18 0 28 0 7C-1 29-26 17-7 3C-29 7-21-19-4-5"/>
+      <circle r="6" fill="#ffb527"/>
+    </g>
+    <path id="tuft" fill="#6aaa40" d="M-5 1Q-29-20-16-21Q-6-21-4-9Q-6-36 3-33Q13-31 5-12Q24-32 22-17L10 1Z"/>
+    <g id="hay">
+      <rect x="0" y="0" width="108" height="52" rx="11" fill="#efa434"/>
+      <rect x="0" y="0" width="108" height="44" rx="11" fill="#ffd45a"/>
+      <path stroke="#edaf3d" stroke-width="4" stroke-linecap="round" d="M8 12h32M46 23h16M59 10h21M10 33h15M84 30h17M34 36h14"/>
+      <path stroke="#ba6c34" stroke-width="7" d="M25 0V52M83 0V52"/>
+    </g>
+  </defs>
+  <path fill="#9bd55b" d="M0 36Q112 42 218 79Q311 112 489 84Q641 58 729 83Q822 103 960 41V130H0Z"/>
+  <use href="#hay" transform="translate(21 36) rotate(-7)"/>
+  <use href="#hay" transform="translate(94 52) rotate(5)"/>
+  <path fill="#82c451" d="M0 85Q80 61 192 97Q301 132 487 103Q611 86 736 115Q871 126 960 79V130H0Z"/>
+  <use href="#tuft" transform="translate(17 86)"/><use href="#tuft" transform="translate(206 115) scale(.68)"/>
+  <use href="#tuft" transform="translate(492 101) scale(.55)"/><use href="#tuft" transform="translate(903 95)"/>
+  <use href="#daisy" transform="translate(55 96) rotate(22)"/><use href="#daisy" transform="translate(95 107) scale(.62)"/>
+  <use href="#daisy" transform="translate(284 97) scale(.67)"/><use href="#daisy" transform="translate(537 90) rotate(15) scale(.84)"/>
+  <use href="#daisy" transform="translate(927 97)"/>
+  <g transform="translate(602 6) scale(1.12)">
+  <ellipse cx="156" cy="91" rx="106" ry="10" fill="#77b144"/>
+  <g fill="#e57585" stroke="#fffdf7" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" paint-order="stroke">
+    <path d="M16 67h20v6L24 85h12v6H15v-6l12-12H16Z" transform="rotate(-12 26 75)"/>
+    <path d="M35 33h25v7L45 55h15v7H34v-7l15-15H35Z" transform="rotate(10 45 45)"/>
+  </g>
+  <path d="M213 55C226 29 256 54 240 62C224 70 230 34 249 39" fill="none" stroke="#ffbb99" stroke-linecap="round" stroke-width="7"/>
+  <path fill="#ffd0ad" d="M79 65C85 32 113 16 161 18C220 19 233 52 226 79C223 92 205 92 195 92H92Q65 91 79 65"/>
+  <path fill="#ffa6a0" d="M115 90C107 61 153 70 145 90M192 90C172 61 218 68 212 90"/>
+  <path fill="#e75485" d="M90 53C61 58 75 19 98 30M132 32C162 15 169 60 144 57"/>
+  <path fill="#ffd0ad" d="M63 73C64 16 143 15 152 68Q154 90 129 91H88Q62 91 63 73"/>
+  <path d="M79 62q6 7 12 0m24 0q6 7 12 0" stroke="#412c33" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="103" cy="79" rx="18" ry="12" fill="#ff8593"/>
+  <path stroke="#412c33" stroke-width="5" stroke-linecap="round" d="M97 77v4m12-4v4"/>
+  <path d="M74 74h6m45 0h6" stroke="#ffa29b" stroke-width="7" stroke-linecap="round"/>
+  <use href="#daisy" transform="translate(234 85) rotate(-18) scale(.9)"/>
+  </g>
+</svg>

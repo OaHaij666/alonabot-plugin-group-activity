@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="naiwa/poster.css">
+<title>{{.Title}}</title>
+</head>
+<body>
+<main>
+ <div class="scene{{if .Extended}} extended{{end}}">
+  {{range .Cast}}
+  <article class="{{.Slot}}" data-rank="{{.Rank}}">
+   <header><i><svg data-icon="crest" viewBox="0 0 52 52">{{template "crest" .}}</svg>{{.Rank}}</i>{{.Role}}</header>
+   <div class="member" style="font-size:{{.NameSize}}px">{{template "member" .}}</div>
+   <div class="count"><strong style="font-size:{{.CountSize}}px">{{.Count}}</strong>{{if eq $.Lang "en"}} msgs{{else}} 条{{end}}</div>
+  </article>
+  {{end}}
+  {{if .Credits}}
+  <ol>{{range .Credits}}
+   <li><i>{{.Rank}}</i>{{template "member" .}}<strong style="font-size:{{if gt (len .Count) 10}}16{{else}}23{{end}}px">{{.Count}}{{if eq $.Lang "zh-CN"}} 条{{end}}</strong></li>
+  {{end}}</ol>
+  {{end}}
+  <footer>{{.Title}}{{if .Date}}<time>{{.Date}}</time>{{end}}</footer>
+ </div>
+</main>
+</body></html>
+{{define "member"}}<span class="portrait">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}<svg data-icon="seal" viewBox="0 0 48 48">{{template "seal" .}}</svg>{{end}}</span><b dir="auto">{{.Name}}</b>{{end}}
+
+{{define "crest"}}
+   <path fill="currentColor" d="M26 0 32 6 49 5 46 14 44 35 26 52 8 35 6 14 3 5 20 6Z"/>
+   <path fill="{{if eq .Rank 1}}#751410{{else if eq .Rank 2}}#273c56{{else if eq .Rank 3}}#64230c{{else if gt .Rank 6}}#0e2534{{else}}#33180d{{end}}" d="M26 3 32 8 46 7 43 15 42 34 26 48 10 34 9 15 6 7 20 8Z"/>
+   <path fill="currentColor" d="M4 6 11 14 13 33 26 47 7 35 5 17 0 13 7 14ZM48 6 41 14 39 33 26 47 45 35 47 17 52 13 45 14Z"/>
+   <path fill="#fff" opacity=".2" d="M6 7 21 8 26 3 32 8 46 7 43 15 10 27 9 15Z"/>
+  {{end}}
+{{define "seal"}}
+   <path fill="#ffcf76" d="m7 14 10 6 7-12 7 12 10-6-6 17H13ZM14 33h20v3H14Z"/>
+  {{end}}

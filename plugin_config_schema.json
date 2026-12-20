@@ -1,0 +1,74 @@
+{
+  "push_plans": {
+    "type": "list",
+    "description": "Scheduled leaderboards",
+    "hint": "Add a row, select groups and save. Example: daily at 09:00 sends yesterday's ranking. One plan per group replaces its chat command schedule. Empty rankings are skipped.",
+    "default": [],
+    "items": {
+      "groups": {
+        "type": "list", "description": "Send to groups", "required": true,
+        "hint": "Search by group name or ID. If missing, send a message in that group first.",
+        "options_from": {"source": "core.chats", "filter": {"chat_type": "group"}}
+      },
+      "frequency": {
+        "type": "string", "description": "Repeat", "default": "daily",
+        "options": ["daily", "weekly", "monthly"], "labels": ["Daily", "Every Monday", "First day of each month"]
+      },
+      "time": {
+        "type": "string", "description": "Time (China Standard Time)", "required": true,
+        "hint": "24-hour time, e.g. 08:30 or 21:00.", "default": "09:00"
+      },
+      "period": {
+        "type": "string", "description": "Leaderboard", "default": "auto",
+        "options": ["auto", "today", "yesterday", "this_week", "last_week", "this_month", "last_month", "total"],
+        "labels": ["Automatic: previous day, week or month", "Today", "Yesterday", "This week", "Last week", "This month", "Last month", "All time"]
+      },
+      "enabled": {"type": "bool", "description": "Enable this plan", "default": true, "hint": "Switch off to pause without deleting the settings."}
+    }
+  },
+  "image_enabled": {
+    "type": "bool",
+    "description": "Render leaderboards as images",
+    "hint": "Uses the HTML rendering service configured in Core. Falls back to text if unavailable.",
+    "default": true
+  },
+  "render_engine": {
+    "type": "string",
+    "description": "Rendering engine",
+    "hint": "The standard htmlrender service defaults to Blitz. Choose Chromium for browser rendering. The selected engine must be available on your service.",
+    "condition": {"image_enabled": true},
+    "options": ["auto", "blitz", "chromium"],
+    "labels": ["Service default", "Blitz", "Chromium"],
+    "default": "auto"
+  },
+  "theme": {
+    "type": "string",
+    "description": "Leaderboard theme",
+    "hint": "Use a fixed theme or choose Random for each query and scheduled post.",
+    "options": ["p5", "miku", "naiwa", "shan", "bubble", "pig", "whale", "tushan", "minimal", "trial", "random"],
+    "labels": ["Persona 5 · Phantom", "Hatsune Miku · Seaside Melody", "Naiwa · Royal Court", "Distant Mountains", "Bubbles", "Piglet Farm", "Blue Whale · Just One Bowl", "Fox Spirit Matchmaker · Tushan", "Minimalism", "Magical Girl Witch Trials", "Random"],
+    "default": "p5"
+  },
+  "random_themes": {
+    "type": "list",
+    "description": "Themes to choose from",
+    "hint": "Select one or more themes, or leave empty to use all themes. Each image is chosen independently, so repeats are possible.",
+    "condition": {"theme": "random"},
+    "options": ["p5", "miku", "naiwa", "shan", "bubble", "pig", "whale", "tushan", "minimal", "trial"],
+    "labels": ["Persona 5 · Phantom", "Hatsune Miku · Seaside Melody", "Naiwa · Royal Court", "Distant Mountains", "Bubbles", "Piglet Farm", "Blue Whale · Just One Bowl", "Fox Spirit Matchmaker · Tushan", "Minimalism", "Magical Girl Witch Trials"],
+    "default": []
+  },
+  "qq_avatars": {
+    "type": "bool",
+    "description": "Display QQ member avatars",
+    "hint": "For OneBot 11, the plugin fetches member avatars from q1.qlogo.cn and uses a local fallback when a photo cannot load. Disable to hide avatars in Distant Mountains and Minimalism or use local icons in other themes.",
+    "default": true
+  },
+  "top_n": {
+    "type": "int",
+    "description": "Number of members shown",
+    "hint": "Applies to both manual and scheduled rankings.",
+    "default": 10,
+    "slider": {"min": 1, "max": 20, "step": 1}
+  }
+}

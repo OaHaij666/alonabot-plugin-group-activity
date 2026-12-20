@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340">
+  <defs>
+    <g id="flower">
+      <path fill="#fffef8" d="M0-9C-17-34-36-3-12 2C-37 14-10 35 0 12C11 36 36 13 12 2C38-7 15-32 6-10C13-38-16-39-6-10"/>
+      <circle r="8" fill="#ffbb3a"/>
+    </g>
+    <path id="star" d="M0-20Q3-3 16 0Q3 3 0 20Q-3 3-16 0Q-3-3 0-20"/>
+    <path id="heart" d="M0 14C-40-10-9-28 0-10C9-28 40-10 0 14"/>
+  </defs>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#86d9ff"/><stop offset="1" stop-color="#eaffef"/>
+    </linearGradient>
+    <path id="cloud" fill="#fffef6" d="M0 0C-32 0-26-38 3-33C7-78 79-84 83-34C116-52 138 0 105 0Z"/>
+    <g id="appleTree">
+      <path d="M-8 5L-12 86H12L6 6" fill="#a5683a"/>
+      <path fill="#63ad58" d="M-56 22C-92-1-66-49-40-49C-25-100 49-89 51-37C103-8 59 56 14 34C-10 55-51 46-56 22"/>
+      <path fill="#91cc55" d="M-66 9Q-85-31-40-49C-26-100 49-89 51-37Q80-23 66 7Q38 26 14 9Q-2 30-35 9Q-49 20-66 9"/>
+      <g fill="#ff6657"><circle cx="-37" cy="-23" r="11"/><circle cx="11" cy="-51" r="10"/><circle cx="35" cy="0" r="12"/><circle cx="-13" cy="18" r="9"/></g>
+      <path stroke="#fff4bb" stroke-linecap="round" stroke-width="4" d="M-42-25l2-3M7-53l2-2M29-3l2-3"/>
+    </g>
+    <g id="post">
+      <path fill="#e4b473" d="M-9 51V-2L0-10L9-2V51Z"/>
+      <path fill="#fff3cc" d="M-9 49V-5L0-13L6-5V49Z"/>
+      <circle cx="-1" cy="10" r="2.5" fill="#cc9d64"/>
+    </g>
+    <g id="fence">
+      <path d="M0 11H312M0 35H312" stroke="#deb26f" stroke-width="13"/>
+      <path d="M0 9H312M0 33H312" stroke="#fff0c1" stroke-width="10"/>
+      <use href="#post"/><use href="#post" x="78"/><use href="#post" x="156"/><use href="#post" x="234"/><use href="#post" x="312"/>
+    </g>
+    <g id="blade">
+      <path fill="#fffdf3" d="M-3 0L-10-49Q-11-55-5-55H6Q12-55 11-49L3 0"/>
+      <path fill="#ef7154" d="M-9-40L-10-49Q-11-55-5-55H6Q12-55 11-49L10-40Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H960V290H0Z"/>
+  <g transform="translate(896 64)">
+    <circle fill="#ffdc58" r="42"/>
+    <path d="M0-54v-11M38-38l8-8M54 0h11M38 38l8 8M0 54v11M-38 38l-8 8M-54 0h-11M-38-38l-8-8" stroke="#ffdc58" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <use href="#cloud" transform="translate(-20 91) scale(1.17)"/>
+  <use href="#cloud" transform="translate(359 55) scale(.61)"/>
+  <use href="#cloud" transform="translate(835 147) scale(1.3)"/>
+  <use href="#cloud" transform="translate(505 180) scale(.81)"/>
+  <path fill="#79c69a" d="M0 194Q85 119 263 226Q390 148 567 219Q817 95 960 173V300H0"/>
+  <path fill="#a7d765" d="M0 200Q141 158 366 237Q534 179 664 213Q811 155 960 225V307H0"/>
+  <path fill="#dfec83" d="M0 215Q148 186 306 241Q442 204 618 238Q861 169 960 224V297H0"/>
+  <!-- The mill stands on the far hill. -->
+  <g transform="translate(487 195) scale(.9)">
+    <path fill="#ffe6be" d="M-18 6L-27 62H27L18 6Z"/>
+    <path fill="#fff7de" d="M-18 6L-27 62H8L9 6Z"/>
+    <path fill="#e16043" d="M-26 8Q-17-16 0-22Q20-15 26 8Z"/>
+    <path fill="#925139" d="M-7 62V42A7 7 0 0 1 7 42V62Z"/>
+    <g transform="rotate(31)"><use href="#blade"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/></g>
+    <circle r="8" fill="#ad6040"/><circle r="4" fill="#ffcb4b"/>
+  </g>
+  <use href="#appleTree" transform="translate(159 237) scale(.48)"/>
+  <!-- Barn with a gambrel roof, hayloft, and cross-braced doors. -->
+  <g transform="translate(63 216) rotate(-4) scale(.84)">
+    <path fill="#bf4640" d="M-58 6H78V77H-58Z"/>
+    <path fill="#f45d4f" d="M-51 78V6L-34-31L0-47L34-31L51 6V78Z"/>
+    <path fill="#94513d" d="M0-47L33-51L66-35L85 4L51 8L34-31Z"/>
+    <path fill="none" stroke="#813f35" stroke-linejoin="round" stroke-width="13" d="M-59 11L-37-32L0-51L37-32L59 11"/>
+    <path fill="none" stroke="#fff5d9" stroke-linejoin="round" stroke-width="7" d="M-59 7L-37-36L0-55L37-36L59 7"/>
+    <path fill="#814335" stroke="#fff5d9" stroke-width="5" d="M-12-23H12V-3H-12Z"/>
+    <path fill="#c33a36" stroke="#fff5d9" stroke-width="6" d="M-33 76V17H33V76Z"/>
+    <path stroke="#fff5d9" stroke-width="5" d="M-33 17L33 75M33 17L-33 75M-49 6V76M49 6V76M-52 7H52"/>
+  </g>
+  <use href="#appleTree" transform="translate(956 178) scale(1.01)"/>
+  <use href="#appleTree" transform="translate(877 219) scale(.56)"/>
+  <path fill="#93ce60" d="M0 278Q107 248 268 262Q449 229 650 262Q842 223 960 257V300H0Z"/>
+  <use href="#fence" transform="translate(114 243) rotate(3)"/>
+  <use href="#fence" transform="translate(426 259) rotate(-2)"/>
+  <use href="#fence" transform="translate(738 248) rotate(-4)"/>
+  <path fill="#b7e579" d="M0 287Q74 250 179 275Q303 306 481 284Q640 259 724 274Q844 296 960 265V316H0Z"/>
+  <path fill="#7db83c" d="M31 289Q5 272 20 266Q29 266 34 282Q42 258 50 267Q54 278 38 289M891 279Q876 248 890 254L896 267Q910 240 916 258L902 279"/>
+  <use href="#flower" transform="translate(65 283) scale(.58)"/>
+  <use href="#flower" transform="translate(183 283) scale(.39)"/>
+  <use href="#flower" transform="translate(927 273) scale(.63)"/>
+  <use href="#flower" transform="translate(861 287) scale(.48)"/>
+  <use href="#star" transform="translate(553 67) scale(.8)" fill="#fff"/>
+  <use href="#heart" transform="translate(597 66) rotate(-21) scale(.93)" fill="#ff647f"/>
+  <!-- A peach piglet and its little passenger. -->
+  <g transform="translate(543 18) scale(.64)">
+    <path fill="none" stroke="#fffdf7" stroke-width="43" stroke-linecap="round" d="M425 146C456 52 524 150 481 162C429 176 473 67 503 85"/>
+    <path fill="#ffa4a6" stroke="#fffdf7" stroke-width="24" d="M264 330L270 394Q272 435 311 432Q344 431 346 390L352 330Z"/>
+    <path fill="#ffd2b1" stroke="#fffdf7" stroke-width="24" stroke-linejoin="round" paint-order="stroke" d="M64 208Q73 192 73 179L92 147Q196 77 310 77C431 77 507 192 464 276Q438 328 437 397C438 439 375 438 375 406Q379 355 340 365Q296 372 249 396L248 457Q246 482 217 482Q191 482 190 462L188 406Q161 406 141 402L139 452Q137 473 112 472Q87 472 86 452L82 382C13 343 3 271 64 208Z"/>
+    <path fill="#ffa4a6" d="M277 384L279 397Q282 421 310 421Q336 421 336 366Q303 372 277 384"/>
+    <path fill="none" stroke="#ffd2b1" stroke-width="21" stroke-linecap="round" d="M425 146C456 52 524 150 481 162C429 176 473 67 503 85"/>
+    <path fill="#ffd2b1" stroke="#fffdf7" stroke-width="21" d="M120 124Q96 88 67 137L46 170Q31 206 72 198"/>
+    <path fill="#ffd2b1" d="M123 128Q93 89 66 140L46 176Q38 210 83 189L144 152L145 121Z"/>
+    <path fill="#df4682" d="M109 114C83 98 72 125 46 164C24 210 86 209 101 170Q105 153 88 166C65 188 48 187 63 166C86 134 86 116 109 114M248 171C202 181 244 253 281 255C329 258 313 177 300 184C285 186 310 241 278 236C256 233 232 195 251 181Q257 172 248 171"/>
+    <g fill="#302b30" transform="rotate(11 150 250)">
+      <ellipse cx="91" cy="251" rx="17" ry="20"/><ellipse cx="211" cy="253" rx="17" ry="20"/>
+      <ellipse fill="#ff838e" cx="127" cy="320" rx="55" ry="38"/>
+      <ellipse cx="107" cy="318" rx="11" ry="16"/><ellipse cx="145" cy="318" rx="11" ry="16"/>
+      <g fill="#ffab9b"><ellipse cx="235" cy="293" rx="23" ry="12"/><ellipse cx="62" cy="287" rx="15" ry="10"/></g>
+    </g>
+  </g>
+  <!-- The little passenger. -->
+  <g transform="translate(754 40) rotate(8)">
+    <path fill="#ffb148" d="M-24 21L-21 32L-15 31L-14 21M-4 22L0 31H6L6 21"/>
+    <path fill="#ffda5d" d="M-2-20Q-13-35-16-28L-13-20C-41-14-40 25-13 26C9 28 28 21 32 1Q35-10 25-5Q18-2 15-9Q11-17 3-18Q10-33 3-31Q-2-30-2-20"/>
+    <path fill="#fa913a" d="M-33-1Q-52 4-33 10Z"/>
+    <circle cx="-21" cy="-1" r="3.4" fill="#543532"/><ellipse cx="-16" cy="8" rx="6" ry="3.5" fill="#ff9a73"/>
+    <path fill="#ffb841" d="M-3 12Q-2 2 14 3Q13 17-3 12"/>
+  </g>
+  <g transform="translate(537 275) rotate(-16)">
+    <path d="M0-16Q0-31-7-37" stroke="#984c2b" fill="none" stroke-linecap="round" stroke-width="6"/>
+    <path fill="#60a539" d="M1-22Q2-44 28-40Q26-21 1-22"/>
+    <path fill="#ff544b" d="M0-19C-44-36-35 37-7 30Q0 27 7 30C34 37 46-36 0-19"/>
+    <path stroke="#ffded3" stroke-linecap="round" stroke-width="6" d="M-19-3Q-18-10-12-11"/>
+  </g>
+</svg>

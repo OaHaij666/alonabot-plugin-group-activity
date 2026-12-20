@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{.Lang}}"><head><meta charset="utf-8"><title>涂山 · {{.Title}}</title><link rel="stylesheet" href="tushan/silk.css"></head>
+<body><main>
+<div class="landscape"></div>
+<div class="silk left"></div><div class="silk right"></div>
+<header{{if not .Date}} class="undated"{{end}}>
+  <img src="tushan/sisters.webp" alt="涂山雅雅、涂山红红、涂山容容">
+  <div class="heading"><h1>{{.Title}}</h1><span>涂<br>山</span></div>
+  {{if .Date}}<time>{{.Date}}</time>{{end}}
+</header>
+<ol>
+  {{range .Rows}}
+  <li data-rank="{{.Rank}}">
+    <div class="rank">{{if le .Rank 3}}<svg data-icon="knot" viewBox="0 0 100 100">{{template "knot" .}}</svg><b>{{if eq .Rank 1}}壹{{else if eq .Rank 2}}贰{{else}}叁{{end}}</b>{{else}}{{.Rank}}{{end}}</div>
+    <div class="portrait">{{if .Avatar}}<img src="{{.Avatar}}" alt="">{{else}}<svg data-icon="fox" viewBox="0 0 90 90">{{template "fox" .}}</svg>{{end}}</div>
+    <bdi dir="auto">{{.Name}}</bdi>
+    <strong style="--n:{{len .Count}}">{{.Count}}{{if eq $.Lang "zh-CN"}}<small>条</small>{{end}}</strong>
+  </li>
+  {{end}}
+</ol>
+<footer><div class="roller"></div></footer>
+</main></body></html>
+
+{{define "knot"}}
+    <g fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M50 2Q61 16 80 16Q81 37 97 50Q81 61 80 82Q63 82 50 97Q37 82 19 82Q19 64 3 50Q19 35 19 16Q38 16 50 2Z"/>
+      <circle cx="50" cy="50" r="40" stroke-width="1.2"/>
+    </g>
+    <path fill="currentColor" d="M50 9Q62 22 77 20Q76 38 91 50Q77 61 77 78Q62 77 50 91Q38 77 23 78Q24 62 9 50Q24 37 23 20Q39 21 50 9Z"/>
+    <circle cx="50" cy="50" r="32" fill="none" stroke="#ffde91" stroke-width="1.3"/>
+  {{end}}
+{{define "fox"}}
+    <path fill="#fffcf0" stroke="currentColor" stroke-width="2.8" d="M19 42Q10 24 12 10Q30 12 38 24Q45 22 52 24Q61 11 78 10Q80 27 71 42Q82 63 45 79Q8 64 19 42Z"/>
+    <path fill="currentColor" d="M17 17Q27 19 31 27L21 35ZM73 17L69 35L59 27Q63 19 73 17M45 27L51 35L45 46L39 35ZM22 44Q35 48 38 56Q27 56 22 44M68 44Q55 48 52 56Q63 56 68 44M40 64Q45 61 50 64L45 69Z"/>
+    <path d="M23 56l8 4m36-4-8 4M28 63l5 2m29-2-5 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/>
+  {{end}}
