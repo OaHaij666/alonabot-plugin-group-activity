@@ -1,15 +1,26 @@
 package bot
 
 import (
+	"encoding/json"
 	"os"
 	"slices"
 	"testing"
 
 	"github.com/AlonaBot/AlonaBot/contracts/configschema"
+	"github.com/AlonaBot/AlonaBot/plugintest"
+	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/component"
 	"github.com/AlonaBot/AlonaBot/sdk/config"
 	"github.com/AlonaBot/AlonaBot/sdk/task"
 	"github.com/OaHaij666/alonabot-plugin-group-activity/internal/rank"
 )
+
+func testConfig(t *testing.T, schema []byte, raw string) config.Config {
+	t.Helper()
+	p := sdk.NewPlugin(component.Metadata{ID: "alonabot-plugin-group-activity", ConfigSchema: schema})
+	plugintest.New(t).Plugin(p).Config(p, raw).Start()
+	return p.Config()
+}
 
 func TestPlanConfig(t *testing.T) {
 	schema, err := os.ReadFile("../../plugin_config_schema.json")
@@ -25,11 +36,16 @@ func TestPlanConfig(t *testing.T) {
 		t.Fatal(from)
 	}
 	load := func(raw string) (map[string]plan, error) {
-		p, err := config.Prepare(t.Context(), nil, schema, []byte(raw), false)
-		if err != nil {
+		// Validate before Start: the harness treats invalid input as fatal.
+		var input map[string]any
+		if err := json.Unmarshal([]byte(raw), &input); err != nil {
+			t.Fatal(err)
+		}
+		parsed.Complete(input)
+		if err := parsed.Validate(input); err != nil {
 			return nil, err
 		}
-		return configuredPlans(p.Values)
+		return configuredPlans(testConfig(t, schema, raw))
 	}
 	if got, err := load(`{"theme":"naiwa","top_n":20}`); err != nil || len(got) != 0 {
 		t.Fatal(got, err)

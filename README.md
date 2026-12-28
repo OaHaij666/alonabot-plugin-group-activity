@@ -23,14 +23,14 @@
 
 ## 安装
 
-需要 AlonaBot Core 0.6.0（协议 2）；QQ 可配合官方 OneBot 11 适配器。通过 WebUI 上传插件包并启用。若只想在少数群统计，可先在 Core 的会话/实例策略中限制插件的适用范围。
+群发言榜 0.13.0 需要 AlonaBot Core 0.7.0（协议 3）。仍使用 Core 0.6.0 的用户请保留插件 0.12.0。QQ 可配合官方 OneBot 11 适配器。通过 WebUI 上传插件包并启用。若只想在少数群统计，可先在 Core 的会话/实例策略中限制插件的适用范围。
 
 ### 图片榜单
 
 仅使用文字榜单无需额外安装。图片榜单支持 **Blitz 和 Chromium**，已在 Core 配置 htmlrender 的用户可跳过以下步骤。
 
-1. 按 [官方 htmlrender 部署指南](https://github.com/AlonaBot/htmlrender/blob/v0.1.0/docs/deployment.zh-CN.md) 用 Docker Compose 启动服务。官方 Dockerfile 已包含 Chromium 和中文字体，不用再单独安装 Chrome。
-2. 在 [Core 渲染设置](https://github.com/AlonaBot/AlonaBot/blob/v0.6.0/docs/agent/reference/management/settings.md#渲染服务) 填写服务地址和对应令牌。同机且插件直接运行在宿主机时，默认地址为 `http://127.0.0.1:8999`；跨容器请使用插件可访问的服务地址。保存后在群里 `@机器人 今日发言榜` 验证出图。
+1. 按 [官方 htmlrender 部署指南](https://github.com/AlonaBot/htmlrender/blob/v0.2.1/docs/deployment.zh-CN.md) 用 Docker Compose 启动服务。官方 Dockerfile 已包含 Chromium 和中文字体，不用再单独安装 Chrome。
+2. 在 [Core 渲染设置](https://github.com/AlonaBot/AlonaBot/blob/v0.7.0/docs/reference/management/access/settings.md#渲染服务设置) 开启渲染服务，填写服务地址和对应令牌。同机且插件直接运行在宿主机时，默认地址为 `http://127.0.0.1:8999`；跨容器请使用插件可访问的服务地址。保存后在群里 `@机器人 今日发言榜` 验证出图。
 
 - 「渲染引擎」默认跟随服务，官方标准服务默认使用 Blitz。需要浏览器排版时可选 Chromium；若服务仅提供一种引擎，保持「跟随渲染服务」即可。自建渲染环境请安装中文字体（推荐 Noto Sans CJK SC 和 Noto Serif CJK SC）。数字字体 [Anton](https://github.com/googlefonts/AntonFont) 随插件嵌入。
 - `image_enabled` 默认开启。查询和推送共用模板。没有渲染服务、出图失败或媒体上传失败时改发文字；不希望使用渲染服务可直接关闭。查询空榜仅提示文字。

@@ -29,7 +29,7 @@ type scheduler struct {
 	byGroup map[string]plan
 }
 
-func configuredPlans(values config.Values) (map[string]plan, error) {
+func configuredPlans(values config.Config) (map[string]plan, error) {
 	out := make(map[string]plan)
 	for i, item := range values.Objects("push_plans") {
 		freq, period := item.String("frequency"), item.String("period")

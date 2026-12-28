@@ -68,13 +68,12 @@ func textReport(c translator, r report) string {
 type reportContext interface {
 	context.Context
 	translator
-	Config() config.Values
-	Logger() *slog.Logger
+	Config() config.Config
 }
 
 // Resolve once per image, not when a schedule is created. Core validates
 // the option IDs; repeated IDs in imported settings must not add weight.
-func reportTheme(cfg config.Values, draw func(int) int) string {
+func reportTheme(cfg config.Config, draw func(int) int) string {
 	if theme := cfg.String("theme"); theme != "random" {
 		return theme
 	}
@@ -90,7 +89,7 @@ func reportTheme(cfg config.Values, draw func(int) int) string {
 
 // An empty engine delegates to htmlrender. This also preserves compatibility
 // with installations that serve only Chromium or only Blitz.
-func reportEngine(cfg config.Values) render.EngineName {
+func reportEngine(cfg config.Config) render.EngineName {
 	switch cfg.String("render_engine") {
 	case "blitz":
 		return render.Blitz
@@ -123,7 +122,7 @@ func reportSegment(c reportContext, r report, adapter string) message.Segment {
 			return segment
 		}
 	}
-	c.Logger().Warn("Group activity: image unavailable, using text", "code", errcode.Of(err))
+	slog.WarnContext(c, "Group activity: image unavailable, using text", "code", errcode.Of(err))
 	return message.Text(textReport(c, r))
 }
 

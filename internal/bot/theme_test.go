@@ -6,7 +6,6 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/AlonaBot/AlonaBot/sdk/config"
 	"github.com/AlonaBot/AlonaBot/sdk/render"
 )
 
@@ -21,11 +20,8 @@ func TestReportEngine(t *testing.T) {
 		`{"render_engine":"blitz","theme":"random","random_themes":["pig"]}`: render.Blitz,
 		`{"render_engine":"chromium"}`:                                       render.Chromium,
 	} {
-		cfg, err := config.Prepare(t.Context(), nil, schema, []byte(raw), false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if got := reportEngine(cfg.Values); got != want {
+		cfg := testConfig(t, schema, raw)
+		if got := reportEngine(cfg); got != want {
 			t.Errorf("%s: got %q, want %q", raw, got, want)
 		}
 	}
@@ -58,14 +54,11 @@ func TestReportTheme(t *testing.T) {
 		{"subset", `{"theme":"random","random_themes":["pig","minimal","pig"]}`, []string{"minimal", "pig"}, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			cfg, err := config.Prepare(t.Context(), nil, schema, []byte(tc.raw), false)
-			if err != nil {
-				t.Fatal(err)
-			}
+			cfg := testConfig(t, schema, tc.raw)
 			// Exercise every possible draw without probabilistic assertions.
 			var got []string
 			for i := range tc.want {
-				got = append(got, reportTheme(cfg.Values, func(n int) int {
+				got = append(got, reportTheme(cfg, func(n int) int {
 					if tc.fixed || n != len(tc.want) {
 						t.Fatalf("unexpected random draw from %d choices", n)
 					}

@@ -1,14 +1,15 @@
 module github.com/OaHaij666/alonabot-plugin-group-activity
 
-go 1.27.1
+go 1.27.5
 
 require (
-	github.com/AlonaBot/AlonaBot v0.6.0
+	github.com/AlonaBot/AlonaBot v0.7.0
 	golang.org/x/image v0.33.0
 )
 
 require (
-	github.com/AlonaBot/htmlrender v0.1.0 // indirect
+	github.com/AlonaBot/htmlrender v0.2.0 // indirect
+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
 	github.com/google/uuid v1.6.0 // indirect

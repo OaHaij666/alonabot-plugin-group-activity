@@ -1,7 +1,9 @@
-github.com/AlonaBot/AlonaBot v0.6.0 h1:XSkrNO7xg+5wQXCrFpeNncpGH2dLKwUZfVBA7g3h4rQ=
-github.com/AlonaBot/AlonaBot v0.6.0/go.mod h1:9PAJSIUv0TeCMXkPYfR6qktYxGb6iHMfLyd1u1wOmjs=
-github.com/AlonaBot/htmlrender v0.1.0 h1:hgwBbrBiBjlfxv9rLqpWmPFBYNXZks8M8sXSrPN90X8=
-github.com/AlonaBot/htmlrender v0.1.0/go.mod h1:XJDp9j02hWJgH/LPtyedn/VPCmjPIPZ5FxQcBQ+hix4=
+github.com/AlonaBot/AlonaBot v0.7.0 h1:26LZjIL+6+BP9fQgcf4r4/PDFecemr0/g7XLtYlwqyY=
+github.com/AlonaBot/AlonaBot v0.7.0/go.mod h1:1u2NyB8Xe9gftxrrCR/eySksLGg43SWKO/Lc8q5L9Lo=
+github.com/AlonaBot/htmlrender v0.2.0 h1:A59reoM1WqWnp7hD6RHgDfrCA0rEP2lDWFmfnxj5d/4=
+github.com/AlonaBot/htmlrender v0.2.0/go.mod h1:XJDp9j02hWJgH/LPtyedn/VPCmjPIPZ5FxQcBQ+hix4=
+github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
+github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=

@@ -32,7 +32,7 @@ func TestGroupActivity(t *testing.T) {
 	mod := permission.Platform("plugintest.moderator").Implies(permission.ChatAdmin).LabelKey("moderator")
 	now := plugintest.NewClock(time.Date(2024, time.March, 4, 0, 14, 50, 0, time.UTC))
 	h := plugintest.New(t).Plugin(p).Adapter(plugintest.AdapterID, mod).WithClock(now).Start()
-	admin := plugintest.User{ID: "admin", Name: "Alice", Permissions: []permission.Permission{permission.PermissionName("plugintest.moderator")}}
+	admin := plugintest.User{ID: "admin", Name: "Alice", Permissions: []permission.Permission{mod.Permission()}}
 	member := plugintest.User{ID: "member", Name: "Bob"}
 	other := plugintest.Group("other")
 	group := plugintest.Group("test")
@@ -79,6 +79,7 @@ func TestGroupActivity(t *testing.T) {
 	if !deniedPermission {
 		t.Fatalf("member must not configure auto-push: %+v", denied)
 	}
+	requireText(t, h.Text(group, admin, "/发言推送"), "does not have")
 	requireText(t, h.Text(group, admin, "/发言推送 状态"), "does not have")
 	sent := requireText(t, h.Text(group, admin, "/发言推送 每天 09:00 总榜"), "09:00", "All-time activity")
 	requireText(t, h.Text(group, admin, "/activity-push weekly 08:15 total"), "every Monday", "08:15")

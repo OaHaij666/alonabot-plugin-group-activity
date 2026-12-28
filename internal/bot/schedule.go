@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/OaHaij666/alonabot-plugin-group-activity/internal/rank"
 )
 
-var pushTask = task.Task[pushArgs]("activity-ranking")
+var pushTask = task.New[pushArgs]("activity-ranking")
 
 // The Core persists both the trigger and this payload; no separate schedule state is needed.
 type pushArgs struct {
@@ -32,13 +33,20 @@ func scheduleKey(sid string) string {
 	return hex.EncodeToString(key[:])
 }
 
-func (s *scheduler) command(c *sdk.CommandContext, text string) error {
+type pushCommand struct {
+	Settings *string `arg:"settings,raw"`
+}
+
+func (s *scheduler) command(c *sdk.CommandContext, argsIn pushCommand) error {
 	e := c.Event()
 	if !groupMember(e) {
 		return c.Reply(c.T("rank.group_only"))
 	}
 	sid := e.Session
-	text = strings.TrimSpace(text)
+	var text string
+	if argsIn.Settings != nil {
+		text = strings.TrimSpace(*argsIn.Settings)
+	}
 	if p, managed := s.byGroup[sid]; managed {
 		if !p.enabled {
 			return c.Reply(c.T("push.paused") + "\n" + c.T("push.managed"))
@@ -84,7 +92,7 @@ func (s *scheduler) command(c *sdk.CommandContext, text string) error {
 	_, err := pushTask.Cron(c, cron, args, task.Key(scheduleKey(sid)), task.Timezone(rank.Zone))
 	s.mu.Unlock()
 	if err != nil {
-		c.Logger().Warn("Group activity: could not set schedule", "code", errcode.Of(err))
+		slog.WarnContext(c, "Group activity: could not set schedule", "code", errcode.Of(err))
 		return c.Reply(c.T("push.failed"))
 	}
 	return c.Reply(scheduleSummary(c, args))
@@ -148,7 +156,7 @@ func (s *scheduler) send(c *sdk.TaskContext, args pushArgs) error {
 		if store, err := rank.Open(c); err == nil {
 			args.Adapter, err = store.Adapter(c, args.SID)
 			if err != nil {
-				c.Logger().Warn("Group activity: cannot load adapter, using local avatars", "error", err)
+				slog.WarnContext(c, "Group activity: cannot load adapter, using local avatars", "error", err)
 			}
 		}
 	}

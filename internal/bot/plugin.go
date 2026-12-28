@@ -3,6 +3,7 @@ package bot
 
 import (
 	"context"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -28,7 +29,7 @@ func Register(p *sdk.Plugin) {
 		return err
 	})
 	p.OnActivated(plans.activate)
-	p.Command("发言推送").Alias("activity-push").Args("settings").Optional("settings").RawTail().
+	p.Command("发言推送").Alias("activity-push").
 		Permission(permission.ChatAdmin.Or(permission.Admin)).Description("Manage scheduled rankings in this group").
 		UsageKey("push.usage").Handle(plans.command)
 	p.OnTask(pushTask).Handle(plans.send)
@@ -53,13 +54,13 @@ func capture(c *sdk.PreEventContext, p *message.CreatedPayload) (*message.Create
 	}
 	if err != nil {
 		// The ranking plugin must not block unrelated commands or replies.
-		c.Logger().Warn("Group activity: could not record a message", "error", err)
+		slog.WarnContext(c, "Group activity: could not record a message", "error", err)
 	}
 	// Handle exact requests addressed to this bot before Agent dispatch.
 	if period, ok := queryPeriod(p.Chain, e.AccountID); ok {
 		c.StopPropagation()
 		if err := replyRank(c, e.Session, period); err != nil {
-			c.Logger().Warn("Group activity: could not reply to the ranking query", "error", err)
+			slog.WarnContext(c, "Group activity: could not reply to the ranking query", "error", err)
 		}
 	}
 	return nil, nil
