@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: AlonaBot/AlonaBot/.github/actions/go-environment@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - name: 检查格式和静态问题
+        shell: bash
+        run: |
+          gofmt -l . | tee "$RUNNER_TEMP/gofmt.txt"
+          test ! -s "$RUNNER_TEMP/gofmt.txt"
+          go vet ./...
+      - name: 构建和测试
+        run: |
+          go build ./...
+          go test -count=1 ./...

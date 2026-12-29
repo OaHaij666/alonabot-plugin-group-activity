@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    if: github.repository == 'OaHaij666/alonabot-plugin-group-activity'
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: AlonaBot/AlonaBot/.github/actions/go-environment@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - uses: AlonaBot/AlonaBot/.github/actions/prepare-sdk-cli@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - name: 核对插件来源和声明
+        run: |
+          version=$(sed -n 's/^version: *//p' plugin.yaml)
+          test "$TAG" = "v$version"
+          grep -Fx "source: github.com/$GITHUB_REPOSITORY" plugin.yaml
+          alonabot check .
+      - uses: AlonaBot/AlonaBot/.github/actions/package-component@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+        with:
+          out: release-assets
+      - name: 将共享验包命令映射到 SDK 0.6 的同协议 CLI
+        shell: bash
+        run: |
+          bin=$(mktemp -d)
+          echo "SDK_CLI=$(command -v alonabot)" >> "$GITHUB_ENV"
+          cat > "$bin/alonabot" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            status) set -- list ;;
+            plugin) shift ;;
+          esac
+          exec "$SDK_CLI" "$@"
+          SH
+          chmod +x "$bin/alonabot"
+          echo "$bin" >> "$GITHUB_PATH"
+      - uses: AlonaBot/AlonaBot/.github/actions/verify-component@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+        with:
+          out: release-assets
+      - name: 上传全部安装包后发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --verify-tag --draft --title "群发言榜 $TAG" --generate-notes release-assets/*.tar.gz
+          gh release edit "$TAG" --draft=false --latest
